@@ -1,0 +1,3960 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SP² Dashboard · The Student Producer Program</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #f5f0e6;
+  --cream-deep: #ebe4d4;
+  --paper: #fdfaf3;
+  --ink: #1a1410;
+  --ink-soft: #3a3229;
+  --ink-mute: #6b5d4f;
+  --red: #8b1a1a;
+  --red-deep: #5e1010;
+  --red-bright: #a82020;
+  --gold: #a8874a;
+  --gold-light: #c9ac74;
+  --green: #2d6a3f;
+  --rule: #d4c9b2;
+  --rule-soft: #e4dcc6;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.55;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============ TOP BAR ============ */
+.topbar {
+  height: 72px;
+  background: var(--ink);
+  color: var(--cream);
+  display: flex;
+  align-items: center;
+  padding: 0 1.75rem;
+  border-bottom: 1px solid var(--ink);
+  position: relative;
+  z-index: 10;
+  gap: 2rem;
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  flex-shrink: 0;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.brand:hover {
+  opacity: 0.85;
+}
+
+.brand:hover .brand-mark sup {
+  color: var(--cream);
+}
+
+.brand-mark {
+  font-family: 'Fraunces', serif;
+  font-size: 1.9rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--cream);
+}
+
+.brand-mark sup {
+  color: var(--gold);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 0.65em;
+  padding-left: 0.05em;
+}
+
+.brand-sub {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(245, 240, 230, 0.55);
+  font-weight: 500;
+  margin-left: 0.25rem;
+}
+
+.topbar-divider {
+  width: 1px;
+  height: 36px;
+  background: rgba(245, 240, 230, 0.15);
+}
+
+.show-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  flex-shrink: 0;
+}
+
+.show-info-label {
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(245, 240, 230, 0.55);
+  font-weight: 600;
+}
+
+.show-info-title {
+  font-family: 'Fraunces', serif;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--cream);
+  letter-spacing: -0.01em;
+}
+
+.show-info-meta {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 0.78rem;
+  color: rgba(245, 240, 230, 0.65);
+}
+
+.topbar-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-shrink: 0;
+}
+
+.demo-tag {
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  padding: 0.3rem 0.6rem;
+  border-radius: 2px;
+  font-weight: 500;
+}
+
+.user-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.user-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--red);
+  color: var(--cream);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Fraunces', serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.user-name {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--cream);
+}
+
+.user-role {
+  font-size: 0.66rem;
+  color: rgba(245, 240, 230, 0.55);
+  letter-spacing: 0.04em;
+}
+
+/* ============ SCRUBBER BAR ============ */
+.scrubber-bar {
+  background: var(--ink-soft);
+  color: var(--cream);
+  padding: 0.75rem 1.75rem;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  border-bottom: 1px solid rgba(245, 240, 230, 0.08);
+  position: relative;
+  z-index: 9;
+}
+
+.scrubber-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(245, 240, 230, 0.55);
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.scrubber-week-display {
+  font-family: 'Fraunces', serif;
+  font-size: 1.1rem;
+  color: var(--gold);
+  font-weight: 500;
+  min-width: 220px;
+  flex-shrink: 0;
+  letter-spacing: -0.01em;
+}
+
+.scrubber-week-display em {
+  font-style: italic;
+  color: rgba(245, 240, 230, 0.75);
+  font-weight: 400;
+  font-size: 0.85rem;
+  margin-left: 0.5rem;
+}
+
+.scrubber-container {
+  flex: 1;
+  position: relative;
+  height: 28px;
+  display: flex;
+  align-items: center;
+}
+
+.scrubber-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: rgba(245, 240, 230, 0.12);
+  border-radius: 2px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.scrubber-track-fill {
+  position: absolute;
+  left: 0;
+  height: 100%;
+  background: var(--red);
+  border-radius: 2px;
+  transition: width 0.1s ease;
+}
+
+.scrubber-input {
+  width: 100%;
+  appearance: none;
+  background: transparent;
+  position: relative;
+  z-index: 2;
+  cursor: pointer;
+  height: 28px;
+}
+
+.scrubber-input::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  background: var(--cream);
+  border: 3px solid var(--red);
+  border-radius: 50%;
+  cursor: grab;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+.scrubber-input::-webkit-slider-thumb:active {
+  cursor: grabbing;
+}
+
+.scrubber-input::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  background: var(--cream);
+  border: 3px solid var(--red);
+  border-radius: 50%;
+  cursor: grab;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+.scrubber-ticks {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+  padding: 0 8px;
+}
+
+.scrubber-tick {
+  width: 1px;
+  height: 8px;
+  background: rgba(245, 240, 230, 0.2);
+  transform: translateY(-4px);
+}
+
+.scrubber-phase-markers {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: -22px;
+  display: flex;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(245, 240, 230, 0.4);
+  pointer-events: none;
+}
+
+.scrubber-controls {
+  display: flex;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.scrub-btn {
+  background: transparent;
+  color: var(--cream);
+  border: 1px solid rgba(245, 240, 230, 0.25);
+  padding: 0.4rem 0.75rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: 2px;
+  font-family: 'Inter', sans-serif;
+  transition: all 0.15s ease;
+}
+
+.scrub-btn:hover {
+  background: rgba(245, 240, 230, 0.08);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.scrub-btn.active {
+  background: var(--red);
+  border-color: var(--red);
+}
+
+/* ============ MAIN LAYOUT ============ */
+.main-layout {
+  display: flex;
+  height: calc(100vh - 72px - 66px);
+}
+
+/* ============ SIDEBAR ============ */
+.sidebar {
+  width: 240px;
+  background: var(--cream-deep);
+  border-right: 1px solid var(--rule);
+  padding: 1.5rem 0;
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+
+.sidebar-section {
+  margin-bottom: 1.5rem;
+}
+
+.sidebar-header {
+  font-size: 0.62rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  font-weight: 600;
+  padding: 0 1.5rem 0.75rem;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.7rem 1.5rem;
+  cursor: pointer;
+  border-left: 3px solid transparent;
+  transition: all 0.15s ease;
+  gap: 0.5rem;
+}
+
+.nav-item:hover {
+  background: rgba(139, 26, 26, 0.05);
+}
+
+.nav-item.active {
+  background: var(--cream);
+  border-left-color: var(--red);
+}
+
+.nav-item.active .nav-label {
+  color: var(--red);
+  font-weight: 600;
+}
+
+.nav-label {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: -0.005em;
+}
+
+.nav-status {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.nav-status.green { background: var(--green); }
+.nav-status.gold { background: var(--gold); }
+.nav-status.red { background: var(--red); }
+
+.sidebar-footer {
+  margin-top: auto;
+  padding: 1.5rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.7rem;
+  color: var(--ink-mute);
+  line-height: 1.5;
+  font-style: italic;
+  font-family: 'Fraunces', serif;
+}
+
+/* ============ CONTENT AREA ============ */
+.content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 2rem 2.25rem 3rem;
+  background: var(--cream);
+  position: relative;
+}
+
+.content-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding-bottom: 1.25rem;
+  border-bottom: 2px solid var(--ink);
+  margin-bottom: 2rem;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.content-title-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.content-eyebrow {
+  font-size: 0.62rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--red);
+  font-weight: 600;
+}
+
+.content-title {
+  font-family: 'Fraunces', serif;
+  font-weight: 500;
+  font-size: 2.1rem;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  line-height: 1.05;
+}
+
+.content-title em {
+  font-style: italic;
+  color: var(--red);
+  font-weight: 400;
+}
+
+.content-sub {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+  margin-top: 0.3rem;
+}
+
+.countdown-display {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+}
+
+.countdown-num {
+  font-family: 'Fraunces', serif;
+  font-size: 3rem;
+  font-weight: 500;
+  color: var(--red);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+
+.countdown-num.post {
+  color: var(--ink-mute);
+}
+
+.countdown-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  margin-top: 0.35rem;
+  font-weight: 600;
+}
+
+/* ============ KPI TILES ============ */
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.kpi-tile {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  padding: 1.15rem 1.35rem;
+  border-radius: 3px;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.kpi-tile:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px -4px rgba(26,20,16,0.12);
+  border-color: var(--ink-soft);
+}
+
+.kpi-tile::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 100%;
+  background: var(--red);
+}
+
+.kpi-tile.gold::before { background: var(--gold); }
+.kpi-tile.ink::before { background: var(--ink); }
+.kpi-tile.green::before { background: var(--green); }
+
+.kpi-label {
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.kpi-arrow {
+  font-size: 0.85rem;
+  color: var(--ink-mute);
+  transition: color 0.15s ease;
+}
+
+.kpi-tile:hover .kpi-arrow {
+  color: var(--red);
+}
+
+.kpi-value {
+  font-family: 'Fraunces', serif;
+  font-size: 2rem;
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: -0.025em;
+  line-height: 1;
+  margin-bottom: 0.35rem;
+}
+
+.kpi-context {
+  font-size: 0.74rem;
+  color: var(--ink-soft);
+  font-style: italic;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.kpi-delta {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--green);
+  font-size: 0.72rem;
+}
+
+.kpi-delta.red { color: var(--red); }
+.kpi-delta.gold { color: var(--gold); }
+
+/* ============ CARDS ============ */
+.dash-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.dash-card {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  padding: 1.35rem;
+  border-radius: 3px;
+}
+
+.dash-card.full { grid-column: 1 / -1; }
+
+.dash-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 1.1rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid var(--rule);
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.dash-card-title {
+  font-family: 'Fraunces', serif;
+  font-weight: 500;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.dash-card-sub {
+  font-size: 0.72rem;
+  color: var(--ink-mute);
+  font-style: italic;
+}
+
+.card-link {
+  font-size: 0.72rem;
+  color: var(--red);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.card-link:hover {
+  color: var(--red-deep);
+}
+
+/* ============ GANTT ============ */
+.gantt-weeks {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  margin-bottom: 0.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.gantt-week-labels {
+  display: grid;
+  grid-template-columns: repeat(16, 1fr);
+  font-size: 0.62rem;
+  color: var(--ink-mute);
+  font-weight: 500;
+}
+
+.gantt-week-labels span {
+  text-align: center;
+}
+
+.gantt-row {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  align-items: center;
+  padding: 0.4rem 0;
+  gap: 0.5rem;
+}
+
+.gantt-label {
+  font-size: 0.78rem;
+  color: var(--ink);
+  font-weight: 500;
+  padding-right: 0.5rem;
+}
+
+.gantt-track {
+  display: grid;
+  grid-template-columns: repeat(16, 1fr);
+  height: 22px;
+  position: relative;
+  background: repeating-linear-gradient(
+    to right,
+    transparent 0,
+    transparent calc(100% / 16 - 1px),
+    rgba(212, 201, 178, 0.5) calc(100% / 16 - 1px),
+    rgba(212, 201, 178, 0.5) calc(100% / 16)
+  );
+}
+
+.gantt-bar {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding: 0 0.55rem;
+  color: white;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  border-radius: 2px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.gantt-bar.foundation { background: var(--gold); grid-column: 1 / 5; }
+.gantt-bar.build { background: #b87333; grid-column: 5 / 9; }
+.gantt-bar.campaign { background: var(--red); grid-column: 9 / 13; }
+.gantt-bar.push { background: var(--red-deep); grid-column: 13 / 15; }
+.gantt-bar.execute { background: var(--ink); grid-column: 15 / 16; }
+.gantt-bar.close { background: var(--ink-soft); grid-column: 16 / 17; }
+
+.gantt-today {
+  position: absolute;
+  top: -6px;
+  bottom: -6px;
+  width: 2px;
+  background: var(--red);
+  z-index: 3;
+  transition: left 0.25s ease;
+}
+
+.gantt-today::before {
+  content: "W" attr(data-week);
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.58rem;
+  color: var(--red);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  background: var(--paper);
+  padding: 0 0.4rem;
+  white-space: nowrap;
+}
+
+/* ============ CHARTS ============ */
+.chart-container {
+  height: 200px;
+  position: relative;
+}
+
+.chart-legend {
+  display: flex;
+  gap: 1.25rem;
+  margin-top: 0.6rem;
+  font-size: 0.72rem;
+  color: var(--ink-mute);
+  flex-wrap: wrap;
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  margin-right: 0.35rem;
+  vertical-align: middle;
+}
+
+/* ============ SOCIAL TILES ============ */
+.social-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.85rem;
+}
+
+.social-tile {
+  padding: 0.85rem;
+  background: var(--cream);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+}
+
+.social-platform {
+  font-size: 0.62rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.social-followers {
+  font-family: 'Fraunces', serif;
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: -0.015em;
+}
+
+.social-growth {
+  font-size: 0.7rem;
+  color: var(--green);
+  font-weight: 600;
+  margin-top: 0.2rem;
+}
+
+.spark {
+  margin-top: 0.5rem;
+  height: 28px;
+  width: 100%;
+}
+
+.social-summary {
+  margin-top: 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+}
+
+.social-summary-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.25rem;
+}
+
+.social-summary-row strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* ============ KANBAN ============ */
+.kanban {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.65rem;
+}
+
+.kanban-col {
+  background: var(--cream);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 0.75rem;
+  min-height: 160px;
+}
+
+.kanban-header {
+  font-size: 0.62rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--ink-mute);
+  padding-bottom: 0.55rem;
+  margin-bottom: 0.55rem;
+  border-bottom: 1px solid var(--rule);
+  display: flex;
+  justify-content: space-between;
+}
+
+.kanban-count {
+  color: var(--red);
+  font-weight: 700;
+}
+
+.kanban-card {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--gold);
+  padding: 0.5rem 0.6rem;
+  margin-bottom: 0.45rem;
+  border-radius: 2px;
+  font-size: 0.76rem;
+}
+
+.kanban-card.closed { border-left-color: var(--green); }
+.kanban-card.hot { border-left-color: var(--red); }
+
+.kanban-name {
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 0.12rem;
+}
+
+.kanban-amt {
+  color: var(--ink-mute);
+  font-size: 0.7rem;
+  font-style: italic;
+}
+
+/* ============ ACTION LIST ============ */
+.action-list {
+  list-style: none;
+  padding: 0;
+}
+
+.action-item {
+  display: grid;
+  grid-template-columns: 22px 1fr auto auto;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.84rem;
+}
+
+.action-item:last-child {
+  border-bottom: none;
+}
+
+.action-check {
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid var(--ink-mute);
+  border-radius: 2px;
+  position: relative;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.action-check:hover { border-color: var(--red); }
+
+.action-check.done {
+  background: var(--red);
+  border-color: var(--red);
+}
+
+.action-check.done::after {
+  content: "✓";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.action-task {
+  color: var(--ink);
+}
+
+.action-item.done .action-task {
+  color: var(--ink-mute);
+  text-decoration: line-through;
+  text-decoration-color: var(--ink-mute);
+}
+
+.action-owner {
+  font-size: 0.68rem;
+  padding: 0.18rem 0.55rem;
+  background: var(--cream-deep);
+  border-radius: 10px;
+  color: var(--ink-soft);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.action-due {
+  font-size: 0.7rem;
+  color: var(--red);
+  font-weight: 600;
+  font-style: italic;
+  min-width: 60px;
+  text-align: right;
+}
+
+.action-due.ok {
+  color: var(--ink-mute);
+  font-weight: 500;
+}
+
+/* ============ DEPARTMENT REPORTS ============ */
+.dept-header-note {
+  background: var(--cream-deep);
+  border-left: 3px solid var(--gold);
+  padding: 0.85rem 1.15rem;
+  margin-bottom: 1.5rem;
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+  line-height: 1.5;
+  border-radius: 0 3px 3px 0;
+}
+
+/* Finance Report */
+.pl-table, .budget-table, .data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  table-layout: auto;
+}
+
+.pl-table th, .budget-table th, .data-table th {
+  text-align: left;
+  font-size: 0.64rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  font-weight: 600;
+  padding: 0.6rem 0.85rem;
+  border-bottom: 2px solid var(--ink);
+  background: var(--cream);
+}
+
+.pl-table td, .budget-table td, .data-table td {
+  padding: 0.65rem 0.85rem;
+  border-bottom: 1px solid var(--rule-soft);
+  color: var(--ink);
+}
+
+.pl-table tr:hover, .budget-table tr:hover, .data-table tr:hover {
+  background: rgba(168, 135, 74, 0.04);
+}
+
+.pl-table th.num, .budget-table th.num, .data-table th.num {
+  text-align: right;
+}
+
+.pl-table td.num, .budget-table td.num, .data-table td.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* Constrain numeric columns so values sit close to category labels */
+.budget-table th.num,
+.budget-table td.num {
+  width: 120px;
+}
+
+.budget-table th:last-child,
+.budget-table td:last-child {
+  width: 140px;
+}
+
+.pl-table th.num,
+.pl-table td.num {
+  width: 180px;
+}
+
+.data-table th.num,
+.data-table td.num {
+  width: 100px;
+}
+
+/* Table scroll wrapper — transparent on desktop, activates on mobile */
+.table-scroll {
+  width: 100%;
+  overflow-x: visible;
+}
+
+.pl-table tr.total td, .budget-table tr.total td {
+  font-weight: 700;
+  border-top: 1.5px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  background: var(--cream-deep);
+  color: var(--ink);
+}
+
+.pl-table tr.section td {
+  background: var(--ink);
+  color: var(--cream);
+  font-weight: 600;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.45rem 0.85rem;
+}
+
+.variance-pos { color: var(--green); font-weight: 600; }
+.variance-neg { color: var(--red); font-weight: 600; }
+
+.mini-bar {
+  display: inline-block;
+  width: 60px;
+  height: 6px;
+  background: var(--rule-soft);
+  border-radius: 2px;
+  overflow: hidden;
+  vertical-align: middle;
+  margin-right: 0.5rem;
+}
+
+.mini-bar-fill {
+  height: 100%;
+  background: var(--red);
+}
+
+.mini-bar-fill.gold { background: var(--gold); }
+.mini-bar-fill.green { background: var(--green); }
+
+/* Status Pills */
+.pill {
+  display: inline-block;
+  padding: 0.15rem 0.55rem;
+  border-radius: 10px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.pill.green { background: rgba(45, 106, 63, 0.12); color: var(--green); }
+.pill.red { background: rgba(139, 26, 26, 0.1); color: var(--red); }
+.pill.gold { background: rgba(168, 135, 74, 0.15); color: var(--gold); }
+.pill.gray { background: var(--cream-deep); color: var(--ink-soft); }
+
+/* Hidden views */
+.view { display: none; }
+.view.active { display: block; }
+
+/* Loading placeholder */
+.view-closed {
+  padding: 3rem 2rem;
+  text-align: center;
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  color: var(--ink-mute);
+  background: var(--cream-deep);
+  border-radius: 3px;
+}
+
+.view-closed strong {
+  font-style: normal;
+  color: var(--ink);
+  display: block;
+  font-size: 1.3rem;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+/* ============ RESOURCES ============ */
+.resources-tabs {
+  display: flex;
+  border-bottom: 2px solid var(--ink);
+  margin-bottom: 2rem;
+  gap: 0;
+}
+
+.res-tab {
+  background: transparent;
+  border: none;
+  padding: 0.85rem 1.5rem 0.85rem 0;
+  margin-right: 2rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--ink-mute);
+  cursor: pointer;
+  position: relative;
+  transition: color 0.15s ease;
+}
+
+.res-tab:hover {
+  color: var(--ink);
+}
+
+.res-tab.active {
+  color: var(--red);
+}
+
+.res-tab.active::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 2rem;
+  height: 2px;
+  background: var(--red);
+}
+
+.res-panel {
+  display: none;
+}
+
+.res-panel.active {
+  display: block;
+}
+
+/* Role cards (job descriptions) */
+.role-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
+.role-card-resource {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--red);
+  padding: 1.5rem 1.6rem;
+  border-radius: 3px;
+  transition: box-shadow 0.2s ease;
+}
+
+.role-card-resource:hover {
+  box-shadow: 0 4px 16px -4px rgba(26, 20, 16, 0.1);
+}
+
+.role-card-resource.gold { border-left-color: var(--gold); }
+.role-card-resource.ink { border-left-color: var(--ink); }
+
+.role-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding-bottom: 0.85rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--rule);
+  gap: 1rem;
+}
+
+.role-title-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.role-number-small {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 0.72rem;
+  color: var(--gold);
+  letter-spacing: 0.05em;
+}
+
+.role-title {
+  font-family: 'Fraunces', serif;
+  font-weight: 500;
+  font-size: 1.25rem;
+  color: var(--ink);
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+}
+
+.role-current {
+  font-size: 0.7rem;
+  color: var(--ink-mute);
+  font-style: italic;
+  margin-top: 0.1rem;
+}
+
+.role-meta {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.role-meta-label {
+  font-size: 0.58rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  font-weight: 600;
+}
+
+.role-meta-value {
+  font-family: 'Fraunces', serif;
+  font-size: 0.85rem;
+  color: var(--ink);
+  font-weight: 500;
+  margin-top: 0.15rem;
+}
+
+.role-summary {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  margin-bottom: 1rem;
+}
+
+.role-section {
+  margin-bottom: 0.85rem;
+}
+
+.role-section:last-child {
+  margin-bottom: 0;
+}
+
+.role-section-title {
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  font-weight: 600;
+  margin-bottom: 0.45rem;
+}
+
+.role-section-list {
+  list-style: none;
+  padding: 0;
+  font-size: 0.84rem;
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+.role-section-list li {
+  padding-left: 1rem;
+  position: relative;
+  margin-bottom: 0.25rem;
+}
+
+.role-section-list li::before {
+  content: "·";
+  position: absolute;
+  left: 0.25rem;
+  color: var(--red);
+  font-weight: 700;
+  font-size: 1.1em;
+  top: -0.1em;
+}
+
+/* Team Directory */
+.directory-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.directory-card {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  padding: 1.25rem;
+  border-radius: 3px;
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  transition: all 0.2s ease;
+}
+
+.directory-card:hover {
+  border-color: var(--red);
+  transform: translateY(-1px);
+}
+
+.directory-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--red);
+  color: var(--cream);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Fraunces', serif;
+  font-size: 1rem;
+  font-weight: 500;
+  flex-shrink: 0;
+  letter-spacing: -0.01em;
+}
+
+.directory-avatar.gold { background: var(--gold); }
+.directory-avatar.ink { background: var(--ink); }
+.directory-avatar.green { background: var(--green); }
+
+.directory-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.directory-name {
+  font-family: 'Fraunces', serif;
+  font-weight: 500;
+  font-size: 1rem;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.directory-role {
+  font-size: 0.72rem;
+  color: var(--red);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  margin-top: 0.15rem;
+  margin-bottom: 0.6rem;
+}
+
+.directory-contact {
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  line-height: 1.55;
+  word-break: break-word;
+}
+
+.directory-contact a {
+  color: var(--ink-soft);
+  text-decoration: none;
+  border-bottom: 1px dotted var(--rule);
+  transition: color 0.15s ease;
+}
+
+.directory-contact a:hover {
+  color: var(--red);
+  border-bottom-color: var(--red);
+}
+
+.directory-contact div {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.contact-icon {
+  font-size: 0.65rem;
+  color: var(--gold);
+  font-weight: 700;
+  width: 14px;
+  flex-shrink: 0;
+  letter-spacing: 0.05em;
+}
+
+/* Training Library */
+.training-filter {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.training-filter-btn {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  padding: 0.4rem 0.85rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--ink-mute);
+  cursor: pointer;
+  border-radius: 20px;
+  font-family: 'Inter', sans-serif;
+  transition: all 0.15s ease;
+}
+
+.training-filter-btn:hover {
+  border-color: var(--ink-soft);
+  color: var(--ink);
+}
+
+.training-filter-btn.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--cream);
+}
+
+.training-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.training-card {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.training-card:hover {
+  border-color: var(--ink-soft);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px -4px rgba(26, 20, 16, 0.12);
+}
+
+.training-thumb {
+  height: 100px;
+  background: var(--cream-deep);
+  border-bottom: 1px solid var(--rule);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.training-thumb.video {
+  background: linear-gradient(135deg, var(--ink) 0%, var(--ink-soft) 100%);
+}
+
+.training-thumb.video::before {
+  content: "▶";
+  font-size: 2rem;
+  color: var(--gold);
+  opacity: 0.85;
+}
+
+.training-thumb.doc {
+  background: linear-gradient(135deg, var(--cream-deep) 0%, var(--cream) 100%);
+}
+
+.training-thumb.doc::before {
+  content: "";
+  position: absolute;
+  width: 42px;
+  height: 56px;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 2px 2px 4px 4px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.training-thumb.doc::after {
+  content: "";
+  position: absolute;
+  width: 28px;
+  height: 2px;
+  background: var(--rule);
+  box-shadow: 0 6px 0 var(--rule), 0 12px 0 var(--rule);
+  left: 50%;
+  top: calc(50% - 6px);
+  transform: translateX(-50%);
+}
+
+.training-thumb.template {
+  background: linear-gradient(135deg, var(--gold) 0%, #c9ac74 100%);
+}
+
+.training-thumb.template::before {
+  content: "✦";
+  color: var(--paper);
+  font-size: 2.5rem;
+  opacity: 0.9;
+}
+
+.training-meta {
+  padding: 1rem 1.1rem 1.1rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.training-type-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.55rem;
+  gap: 0.5rem;
+}
+
+.training-type {
+  font-size: 0.58rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  font-weight: 600;
+}
+
+.training-status {
+  font-size: 0.6rem;
+  padding: 0.15rem 0.55rem;
+  border-radius: 10px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.training-status.available {
+  background: rgba(45, 106, 63, 0.12);
+  color: var(--green);
+}
+
+.training-status.dev {
+  background: rgba(168, 135, 74, 0.15);
+  color: var(--gold);
+}
+
+.training-status.soon {
+  background: var(--cream-deep);
+  color: var(--ink-mute);
+}
+
+.training-title {
+  font-family: 'Fraunces', serif;
+  font-weight: 500;
+  font-size: 1rem;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  margin-bottom: 0.45rem;
+}
+
+.training-desc {
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  line-height: 1.5;
+  flex: 1;
+}
+
+.training-footer {
+  margin-top: 0.75rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.7rem;
+  color: var(--ink-mute);
+  font-style: italic;
+}
+
+/* ============ RESPONSIVE — Resources ============ */
+@media (max-width: 1100px) {
+  .role-grid { grid-template-columns: 1fr; }
+  .directory-grid { grid-template-columns: 1fr 1fr; }
+  .training-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* Responsive */
+@media (max-width: 1100px) {
+  .kpi-row { grid-template-columns: 1fr 1fr; }
+  .dash-grid { grid-template-columns: 1fr; }
+  .sidebar { width: 200px; }
+  .kanban { grid-template-columns: 1fr 1fr; }
+  .social-grid { grid-template-columns: 1fr 1fr 1fr; }
+}
+
+@media (max-width: 800px) {
+  /* Unlock page scrolling — the whole page scrolls vertically, not just .content */
+  html, body {
+    height: auto;
+    overflow: visible;
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* Top bar stacks cleanly, stays at top without being sticky (lets the scrubber stay sticky instead) */
+  .topbar {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 0.75rem 1rem;
+    gap: 0.75rem;
+  }
+  .topbar-divider, .show-info { display: none; }
+  .brand-mark { font-size: 1.6rem; }
+  .brand-sub { font-size: 0.6rem; }
+  .topbar-right { margin-left: auto; gap: 0.75rem; }
+  .user-chip { display: none; }
+  .demo-tag { font-size: 0.55rem; padding: 0.25rem 0.5rem; }
+
+  /* Scrubber becomes sticky so it's always visible as page scrolls */
+  .scrubber-bar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    flex-wrap: wrap;
+    padding: 0.6rem 1rem;
+    gap: 0.5rem;
+  }
+  .scrubber-label { font-size: 0.6rem; }
+  .scrubber-week-display {
+    min-width: 0;
+    flex: 1;
+    font-size: 0.85rem;
+  }
+  .scrubber-week-display em { display: none; }
+  .scrubber-container {
+    flex: 0 0 100%;
+    order: 3;
+    margin-top: 0.3rem;
+  }
+  .scrubber-controls {
+    order: 2;
+    gap: 0.3rem;
+  }
+  .scrub-btn {
+    padding: 0.35rem 0.55rem;
+    font-size: 0.62rem;
+  }
+
+  /* Layout stacks vertically; sidebar becomes a horizontal nav strip */
+  .main-layout {
+    flex-direction: column;
+    height: auto;
+    min-height: 0;
+  }
+  .sidebar {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0.5rem 0.75rem;
+    flex-shrink: 0;
+    border-right: none;
+    border-bottom: 1px solid var(--rule);
+    -webkit-overflow-scrolling: touch;
+    position: sticky;
+    top: 110px;
+    z-index: 15;
+    background: var(--cream-deep);
+    scrollbar-width: thin;
+  }
+  .sidebar-section {
+    display: flex;
+    gap: 0.25rem;
+    margin: 0;
+    flex-shrink: 0;
+  }
+  .sidebar-header { display: none; }
+  .nav-item {
+    white-space: nowrap;
+    padding: 0.5rem 0.9rem;
+    border-left: none;
+    border-bottom: 2px solid transparent;
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+  .nav-item.active {
+    border-left: none;
+    border-bottom-color: var(--red);
+    background: var(--cream);
+  }
+  .nav-label { font-size: 0.8rem; }
+
+  /* Content area — no longer a scroll container; page scrolls naturally */
+  .content {
+    flex: 1 1 auto;
+    overflow: visible;
+    padding: 1rem;
+    min-height: 0;
+  }
+
+  .content-header { gap: 1rem; margin-bottom: 1.25rem; padding-bottom: 1rem; }
+  .content-title { font-size: 1.5rem; }
+  .countdown-num { font-size: 2.2rem; }
+
+  /* KPI tiles in 2-up rows */
+  .kpi-row {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.65rem;
+    margin-bottom: 1.25rem;
+  }
+  .kpi-tile { padding: 0.85rem 1rem; }
+  .kpi-value { font-size: 1.5rem; }
+  .kpi-label { font-size: 0.58rem; }
+  .kpi-context { font-size: 0.7rem; }
+
+  /* Kanban stacks */
+  .kanban { grid-template-columns: 1fr; }
+
+  /* Dash-grid cards must constrain width so inner tables can scroll
+     (without this, wide tables inside grid children expand the grid itself
+     instead of allowing inner scroll) */
+  .dash-grid {
+    grid-template-columns: 1fr;
+    min-width: 0;
+  }
+  .dash-grid > .dash-card {
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  /* Wide tables get horizontal scroll so all columns remain accessible */
+  .dash-card {
+    padding: 1rem;
+  }
+  .dash-card-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+  }
+
+  /* Horizontal scroll wrapper for tables on mobile */
+  .table-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    max-width: 100%;
+    /* Subtle fade gradient on right edge as a hint that content scrolls */
+    background:
+      linear-gradient(to right, var(--paper) 30%, rgba(253,250,243,0)) left center / 20px 100% no-repeat,
+      linear-gradient(to right, rgba(253,250,243,0), var(--paper) 70%) right center / 20px 100% no-repeat,
+      linear-gradient(to right, rgba(26,20,16,0.08), rgba(26,20,16,0)) left center / 10px 100% no-repeat,
+      linear-gradient(to left, rgba(26,20,16,0.08), rgba(26,20,16,0)) right center / 10px 100% no-repeat;
+    background-attachment: local, local, scroll, scroll;
+  }
+  .table-scroll table {
+    min-width: 620px;
+  }
+
+  /* Reset fixed column widths on mobile — the scroll wrapper handles overflow */
+  .budget-table th.num,
+  .budget-table td.num,
+  .budget-table th:last-child,
+  .budget-table td:last-child,
+  .pl-table th.num,
+  .pl-table td.num,
+  .data-table th.num,
+  .data-table td.num {
+    width: auto;
+    min-width: 90px;
+    padding: 0.6rem 0.75rem;
+  }
+  .budget-table th:last-child,
+  .budget-table td:last-child {
+    min-width: 110px;
+  }
+  .pl-table th.num,
+  .pl-table td.num {
+    min-width: 140px;
+  }
+
+  /* Gantt chart - label column narrower, bars remain */
+  .gantt-row, .gantt-weeks {
+    grid-template-columns: 90px 1fr;
+  }
+  .gantt-label { font-size: 0.7rem; }
+  .gantt-bar { font-size: 0.58rem; padding: 0 0.35rem; }
+  .gantt-week-labels { font-size: 0.55rem; }
+
+  /* Social tiles stay readable */
+  .social-grid { grid-template-columns: 1fr; gap: 0.6rem; }
+  .social-tile { padding: 0.7rem; }
+
+  /* Action items tighter */
+  .action-item {
+    grid-template-columns: 20px 1fr auto;
+    gap: 0.6rem;
+    font-size: 0.8rem;
+  }
+  .action-owner { font-size: 0.62rem; padding: 0.15rem 0.4rem; }
+  .action-due { display: none; }
+
+  /* Chart containers don't overflow */
+  .chart-container { height: 180px; }
+
+  /* Resources section mobile */
+  .role-grid { grid-template-columns: 1fr; }
+  .directory-grid { grid-template-columns: 1fr; }
+  .training-grid { grid-template-columns: 1fr; }
+  .resources-tabs {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .res-tab {
+    padding: 0.75rem 0;
+    margin-right: 1.25rem;
+    font-size: 0.72rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .res-tab.active::after { right: 1.25rem; }
+  .role-header { flex-direction: column; gap: 0.5rem; }
+  .role-meta { text-align: left; }
+}
+
+@media (max-width: 480px) {
+  .kpi-row { grid-template-columns: 1fr; }
+  .brand-mark { font-size: 1.4rem; }
+  .scrubber-controls .scrub-btn:nth-child(3),
+  .scrubber-controls .scrub-btn:nth-child(4) {
+    /* Keep W4, W8, W16 — hide W11 and W15 to save space */
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- ============ TOP BAR ============ -->
+<header class="topbar">
+  <a class="brand" href="index.html" title="Back to The Student Producer Program">
+    <div class="brand-mark">SP<sup>2</sup></div>
+    <div class="brand-sub">Dashboard</div>
+  </a>
+  <div class="topbar-divider"></div>
+  <div class="show-info">
+    <div class="show-info-label">Current Production</div>
+    <div class="show-info-title">The Drowsy Chaperone</div>
+    <div class="show-info-meta">Spring 2026 · C. Milton Wright High School</div>
+  </div>
+  <div class="topbar-right">
+    <div class="demo-tag">Demo · Sample Data</div>
+    <div class="user-chip">
+      <div class="user-avatar">MR</div>
+      <div class="user-info">
+        <div class="user-name">Maya Richards</div>
+        <div class="user-role">Student Producer</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ SCRUBBER BAR ============ -->
+<div class="scrubber-bar">
+  <div class="scrubber-label">Cycle Week</div>
+  <div class="scrubber-week-display" id="weekDisplay">Week 11 of 16 <em>· Campaign Phase</em></div>
+  <div class="scrubber-container">
+    <input type="range" min="1" max="16" value="11" class="scrubber-input" id="weekScrubber">
+    <div class="scrubber-track">
+      <div class="scrubber-track-fill" id="scrubberFill"></div>
+    </div>
+  </div>
+  <div class="scrubber-controls">
+    <button class="scrub-btn" data-week="4">W4</button>
+    <button class="scrub-btn" data-week="8">W8</button>
+    <button class="scrub-btn active" data-week="11">W11</button>
+    <button class="scrub-btn" data-week="15">W15</button>
+    <button class="scrub-btn" data-week="16">W16</button>
+  </div>
+</div>
+
+<!-- ============ MAIN LAYOUT ============ -->
+<div class="main-layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-header">Executive View</div>
+      <div class="nav-item active" data-view="dashboard">
+        <div class="nav-label">SP² Dashboard</div>
+        <div class="nav-status green"></div>
+      </div>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-header">Department Reports</div>
+      <div class="nav-item" data-view="finance">
+        <div class="nav-label">Finance</div>
+        <div class="nav-status green"></div>
+      </div>
+      <div class="nav-item" data-view="boxoffice">
+        <div class="nav-label">Box Office</div>
+        <div class="nav-status green"></div>
+      </div>
+      <div class="nav-item" data-view="sponsorship">
+        <div class="nav-label">Sponsorship</div>
+        <div class="nav-status gold"></div>
+      </div>
+      <div class="nav-item" data-view="marketing">
+        <div class="nav-label">Marketing & Social</div>
+        <div class="nav-status green"></div>
+      </div>
+      <div class="nav-item" data-view="guestservices">
+        <div class="nav-label">Guest Services</div>
+        <div class="nav-status gold"></div>
+      </div>
+      <div class="nav-item" data-view="actions">
+        <div class="nav-label">Action Items</div>
+        <div class="nav-status green"></div>
+      </div>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-header">Program</div>
+      <div class="nav-item" data-view="resources">
+        <div class="nav-label">Resources</div>
+        <div class="nav-status green"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Content -->
+  <main class="content" id="content">
+
+    <!-- ============ SP² DASHBOARD VIEW ============ -->
+    <div class="view active" id="view-dashboard">
+      <div class="content-header">
+        <div class="content-title-block">
+          <div class="content-eyebrow">Executive View</div>
+          <h1 class="content-title">SP<sup>2</sup> <em>Dashboard</em></h1>
+          <div class="content-sub" id="dashSubtitle">Week 11 of 16 · Campaign Phase</div>
+        </div>
+        <div class="countdown-display">
+          <div class="countdown-num" id="countdownNum">38</div>
+          <div class="countdown-label" id="countdownLabel">Days to Opening</div>
+        </div>
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi-tile" data-goto="boxoffice">
+          <div class="kpi-label">Tickets Sold <span class="kpi-arrow">→</span></div>
+          <div class="kpi-value" id="kpiTickets">412</div>
+          <div class="kpi-context"><span class="kpi-delta" id="kpiTicketsDelta">↑ 68%</span> vs. same week last year</div>
+        </div>
+        <div class="kpi-tile gold" data-goto="finance">
+          <div class="kpi-label">Revenue to Date <span class="kpi-arrow">→</span></div>
+          <div class="kpi-value" id="kpiRevenue">$8,240</div>
+          <div class="kpi-context" id="kpiRevenueCtx"><span class="kpi-delta">↑ $3,110</span> vs. prior year</div>
+        </div>
+        <div class="kpi-tile" data-goto="sponsorship">
+          <div class="kpi-label">Sponsorship Closed <span class="kpi-arrow">→</span></div>
+          <div class="kpi-value" id="kpiSponsor">$4,750</div>
+          <div class="kpi-context" id="kpiSponsorCtx">79% of $6,000 target</div>
+        </div>
+        <div class="kpi-tile ink">
+          <div class="kpi-label">Director Hours Recovered</div>
+          <div class="kpi-value" id="kpiHours">47</div>
+          <div class="kpi-context" id="kpiHoursCtx">Weeks 1 through 11</div>
+        </div>
+      </div>
+
+      <div class="dash-card full">
+        <div class="dash-card-header">
+          <div>
+            <div class="dash-card-title">Production Timeline</div>
+            <div class="dash-card-sub" id="ganttSub">16-week cycle · Week 11 of 16</div>
+          </div>
+        </div>
+        <div>
+          <div class="gantt-weeks">
+            <div></div>
+            <div class="gantt-week-labels">
+              <span>W1</span><span>W2</span><span>W3</span><span>W4</span>
+              <span>W5</span><span>W6</span><span>W7</span><span>W8</span>
+              <span>W9</span><span>W10</span><span>W11</span><span>W12</span>
+              <span>W13</span><span>W14</span><span>W15</span><span>W16</span>
+            </div>
+          </div>
+          <div class="gantt-row">
+            <div class="gantt-label">Foundation</div>
+            <div class="gantt-track">
+              <div class="gantt-bar foundation">Team build &amp; budget</div>
+              <div class="gantt-today" id="ganttToday" data-week="11" style="left: calc(100% * 10.5 / 16);"></div>
+            </div>
+          </div>
+          <div class="gantt-row">
+            <div class="gantt-label">Build</div>
+            <div class="gantt-track"><div class="gantt-bar build">Sponsorship &amp; soft launch</div></div>
+          </div>
+          <div class="gantt-row">
+            <div class="gantt-label">Campaign</div>
+            <div class="gantt-track"><div class="gantt-bar campaign">Full marketing activation</div></div>
+          </div>
+          <div class="gantt-row">
+            <div class="gantt-label">Push</div>
+            <div class="gantt-track"><div class="gantt-bar push">Urgency &amp; close-out</div></div>
+          </div>
+          <div class="gantt-row">
+            <div class="gantt-label">Execute</div>
+            <div class="gantt-track"><div class="gantt-bar execute">Run</div></div>
+          </div>
+          <div class="gantt-row">
+            <div class="gantt-label">Close</div>
+            <div class="gantt-track"><div class="gantt-bar close">Report</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div style="height: 1.25rem;"></div>
+
+      <div class="dash-grid">
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <div>
+              <div class="dash-card-title">Ticket Sales Trajectory</div>
+              <div class="dash-card-sub" id="ticketSub">Cumulative · on pace</div>
+            </div>
+            <a class="card-link" data-goto="boxoffice">Open Report →</a>
+          </div>
+          <div class="chart-container">
+            <svg id="salesChart" viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="width: 100%; height: 100%;"></svg>
+          </div>
+          <div class="chart-legend">
+            <div><span class="legend-dot" style="background: #8b1a1a;"></span>Actual</div>
+            <div><span class="legend-dot" style="background: #a8874a;"></span>Target pace (800 total)</div>
+          </div>
+        </div>
+
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <div>
+              <div class="dash-card-title">Social Media</div>
+              <div class="dash-card-sub">Last 7 days</div>
+            </div>
+            <a class="card-link" data-goto="marketing">Open Report →</a>
+          </div>
+          <div class="social-grid">
+            <div class="social-tile">
+              <div class="social-platform">Instagram</div>
+              <div class="social-followers" id="igFollowers">1,247</div>
+              <div class="social-growth" id="igGrowth">+84 this week</div>
+              <svg class="spark" viewBox="0 0 100 32" preserveAspectRatio="none"><path id="igSpark" d="M 0 26 L 14 24 L 28 22 L 42 18 L 56 16 L 70 12 L 84 8 L 100 4" stroke="#8b1a1a" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
+            </div>
+            <div class="social-tile">
+              <div class="social-platform">TikTok</div>
+              <div class="social-followers" id="ttFollowers">892</div>
+              <div class="social-growth" id="ttGrowth">+152 this week</div>
+              <svg class="spark" viewBox="0 0 100 32" preserveAspectRatio="none"><path id="ttSpark" d="M 0 28 L 14 26 L 28 20 L 42 22 L 56 14 L 70 10 L 84 6 L 100 2" stroke="#8b1a1a" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
+            </div>
+            <div class="social-tile">
+              <div class="social-platform">Facebook</div>
+              <div class="social-followers" id="fbFollowers">684</div>
+              <div class="social-growth" id="fbGrowth">+21 this week</div>
+              <svg class="spark" viewBox="0 0 100 32" preserveAspectRatio="none"><path id="fbSpark" d="M 0 22 L 14 20 L 28 18 L 42 18 L 56 16 L 70 14 L 84 14 L 100 12" stroke="#8b1a1a" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
+            </div>
+          </div>
+          <div class="social-summary">
+            <div class="social-summary-row"><span>Total reach this week</span><strong id="reachVal">18,420</strong></div>
+            <div class="social-summary-row"><span>Engagement rate</span><strong id="engVal">7.2%</strong></div>
+            <div class="social-summary-row"><span>Ticket link clicks</span><strong id="clicksVal">284</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dash-card full" style="margin-bottom: 1.25rem;">
+        <div class="dash-card-header">
+          <div>
+            <div class="dash-card-title">Sponsorship Pipeline</div>
+            <div class="dash-card-sub" id="sponsorSub">$4,750 closed · $1,250 in proposal · $2,400 in outreach</div>
+          </div>
+          <a class="card-link" data-goto="sponsorship">Open Report →</a>
+        </div>
+        <div class="kanban" id="kanbanBoard"></div>
+      </div>
+
+      <div class="dash-card full">
+        <div class="dash-card-header">
+          <div>
+            <div class="dash-card-title" id="actionsTitle">This Week's Action Items</div>
+            <div class="dash-card-sub" id="actionsSub">Week 11 · 5 open · 3 complete</div>
+          </div>
+          <a class="card-link" data-goto="actions">Open Report →</a>
+        </div>
+        <ul class="action-list" id="actionList"></ul>
+      </div>
+    </div>
+
+    <!-- ============ FINANCE REPORT ============ -->
+    <div class="view" id="view-finance">
+      <div class="content-header">
+        <div class="content-title-block">
+          <div class="content-eyebrow">Department Report</div>
+          <h1 class="content-title"><em>Finance</em></h1>
+          <div class="content-sub">Owner: Jordan Park · Finance Lead</div>
+        </div>
+        <div class="countdown-display">
+          <div class="countdown-num" id="financeCountdown">38</div>
+          <div class="countdown-label">Days to Opening</div>
+        </div>
+      </div>
+      <div class="dept-header-note">
+        The Finance Lead owns the production budget, tracks expenses against plan, reconciles ticket and sponsorship revenue, and produces the weekly financial snapshot for the Student Producer.
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi-tile gold">
+          <div class="kpi-label">Total Revenue</div>
+          <div class="kpi-value" id="finRevenue">$8,240</div>
+          <div class="kpi-context">Tickets + sponsorship</div>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-label">Total Expenses</div>
+          <div class="kpi-value" id="finExpense">$3,820</div>
+          <div class="kpi-context">67% of $5,700 budget</div>
+        </div>
+        <div class="kpi-tile green">
+          <div class="kpi-label">Net to Date</div>
+          <div class="kpi-value" id="finNet">$4,420</div>
+          <div class="kpi-context">Projection: <strong id="finProj">$9,200</strong> at close</div>
+        </div>
+        <div class="kpi-tile ink">
+          <div class="kpi-label">Budget Variance</div>
+          <div class="kpi-value variance-pos" id="finVariance">+$1,420</div>
+          <div class="kpi-context">Favorable · vs. plan</div>
+        </div>
+      </div>
+
+      <div class="dash-card full" style="margin-bottom: 1.25rem;">
+        <div class="dash-card-header">
+          <div>
+            <div class="dash-card-title">Budget vs. Actual</div>
+            <div class="dash-card-sub">Updated weekly · reconciled Monday mornings</div>
+          </div>
+        </div>
+        <div class="table-scroll">
+
+          <table class="budget-table">
+          <thead>
+            <tr><th>Category</th><th class="num">Budget</th><th class="num">Actual</th><th class="num">Variance</th><th>% Used</th></tr>
+          </thead>
+          <tbody id="budgetBody"></tbody>
+        </table>
+
+        </div>
+      </div>
+
+      <div class="dash-card full">
+        <div class="dash-card-header">
+          <div>
+            <div class="dash-card-title">Draft Closing P&amp;L</div>
+            <div class="dash-card-sub">Projection at end of run · updated weekly</div>
+          </div>
+        </div>
+        <div class="table-scroll">
+
+          <table class="pl-table">
+          <thead>
+            <tr><th>Line</th><th class="num">Amount</th></tr>
+          </thead>
+          <tbody>
+            <tr class="section"><td colspan="2">Revenue</td></tr>
+            <tr><td>Ticket Sales (projected 800 @ $20 avg)</td><td class="num">$16,000</td></tr>
+            <tr><td>Sponsorship (closed + projected)</td><td class="num">$6,000</td></tr>
+            <tr><td>Concessions &amp; Program Ads</td><td class="num">$1,200</td></tr>
+            <tr class="total"><td>Total Revenue</td><td class="num">$23,200</td></tr>
+            <tr class="section"><td colspan="2">Expenses</td></tr>
+            <tr><td>Rights &amp; Royalties</td><td class="num">$2,400</td></tr>
+            <tr><td>Set &amp; Costumes</td><td class="num">$3,200</td></tr>
+            <tr><td>Marketing &amp; Design</td><td class="num">$1,850</td></tr>
+            <tr><td>Ticketing Platform Fees</td><td class="num">$640</td></tr>
+            <tr><td>Printing (Programs, Posters)</td><td class="num">$1,100</td></tr>
+            <tr><td>Miscellaneous &amp; Contingency</td><td class="num">$500</td></tr>
+            <tr class="total"><td>Total Expenses</td><td class="num">$9,690</td></tr>
+            <tr class="section"><td colspan="2">Bottom Line</td></tr>
+            <tr class="total"><td>Projected Net</td><td class="num variance-pos">$13,510</td></tr>
+          </tbody>
+        </table>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ BOX OFFICE REPORT ============ -->
+    <div class="view" id="view-boxoffice">
+      <div class="content-header">
+        <div class="content-title-block">
+          <div class="content-eyebrow">Department Report</div>
+          <h1 class="content-title"><em>Box Office</em></h1>
+          <div class="content-sub">Owner: Aaliyah Chen · Box Office Manager</div>
+        </div>
+        <div class="countdown-display">
+          <div class="countdown-num" id="boxCountdown">38</div>
+          <div class="countdown-label">Days to Opening</div>
+        </div>
+      </div>
+      <div class="dept-header-note">
+        The Box Office Manager owns ticket sales operations, manages the ticketing platform, runs pre-sale and at-the-door, reconciles nightly, and produces the daily sales report for the full team.
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi-tile">
+          <div class="kpi-label">Tickets Sold</div>
+          <div class="kpi-value" id="boxSold">412</div>
+          <div class="kpi-context">51% of 800 capacity</div>
+        </div>
+        <div class="kpi-tile gold">
+          <div class="kpi-label">Ticket Revenue</div>
+          <div class="kpi-value" id="boxRev">$8,240</div>
+          <div class="kpi-context">Avg $20.00 per ticket</div>
+        </div>
+        <div class="kpi-tile green">
+          <div class="kpi-label">Pace vs. Target</div>
+          <div class="kpi-value" id="boxPace">+12%</div>
+          <div class="kpi-context">Ahead of linear pace to 800</div>
+        </div>
+        <div class="kpi-tile ink">
+          <div class="kpi-label">Remaining Inventory</div>
+          <div class="kpi-value" id="boxInventory">388</div>
+          <div class="kpi-context">4 show performances</div>
+        </div>
+      </div>
+
+      <div class="dash-grid">
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <div class="dash-card-title">Daily Sales (Last 14 Days)</div>
+            <div class="dash-card-sub">Trend accelerating</div>
+          </div>
+          <div class="chart-container">
+            <svg id="dailySalesChart" viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="width: 100%; height: 100%;"></svg>
+          </div>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <div class="dash-card-title">Sales by Performance Night</div>
+            <div class="dash-card-sub">200-seat house · 4 nights</div>
+          </div>
+          <div class="table-scroll">
+
+            <table class="data-table" style="margin-top: 0.5rem;">
+            <thead>
+              <tr><th>Performance</th><th class="num">Sold</th><th class="num">Remaining</th><th>Fill</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Thu · Opening Night</td><td class="num">164</td><td class="num">36</td><td><span class="mini-bar"><span class="mini-bar-fill" style="width: 82%"></span></span>82%</td></tr>
+              <tr><td>Fri · Second Night</td><td class="num">118</td><td class="num">82</td><td><span class="mini-bar"><span class="mini-bar-fill gold" style="width: 59%"></span></span>59%</td></tr>
+              <tr><td>Sat Matinee</td><td class="num">76</td><td class="num">124</td><td><span class="mini-bar"><span class="mini-bar-fill gold" style="width: 38%"></span></span>38%</td></tr>
+              <tr><td>Sat Evening · Closing</td><td class="num">54</td><td class="num">146</td><td><span class="mini-bar"><span class="mini-bar-fill" style="width: 27%"></span></span>27%</td></tr>
+            </tbody>
+          </table>
+
+          </div>
+        </div>
+      </div>
+
+      <div class="dash-card full" style="margin-top: 1.25rem;">
+        <div class="dash-card-header">
+          <div class="dash-card-title">Sales Channel Breakdown</div>
+          <div class="dash-card-sub">Where tickets are coming from</div>
+        </div>
+        <div class="table-scroll">
+
+          <table class="data-table">
+          <thead>
+            <tr><th>Channel</th><th class="num">Tickets</th><th class="num">Revenue</th><th class="num">Avg Price</th><th>Share</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Online (Ludus platform)</td><td class="num">318</td><td class="num">$6,360</td><td class="num">$20.00</td><td><span class="mini-bar"><span class="mini-bar-fill" style="width: 77%"></span></span>77%</td></tr>
+            <tr><td>Cash / At the door (pre-sale)</td><td class="num">42</td><td class="num">$840</td><td class="num">$20.00</td><td><span class="mini-bar"><span class="mini-bar-fill gold" style="width: 10%"></span></span>10%</td></tr>
+            <tr><td>Student discount tickets</td><td class="num">38</td><td class="num">$570</td><td class="num">$15.00</td><td><span class="mini-bar"><span class="mini-bar-fill gold" style="width: 9%"></span></span>9%</td></tr>
+            <tr><td>Comps (sponsor, press)</td><td class="num">14</td><td class="num">$0</td><td class="num">$0.00</td><td><span class="mini-bar"><span class="mini-bar-fill green" style="width: 4%"></span></span>4%</td></tr>
+          </tbody>
+        </table>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ SPONSORSHIP REPORT ============ -->
+    <div class="view" id="view-sponsorship">
+      <div class="content-header">
+        <div class="content-title-block">
+          <div class="content-eyebrow">Department Report</div>
+          <h1 class="content-title"><em>Sponsorship</em></h1>
+          <div class="content-sub">Owner: Eli Watson · Sponsorship Director</div>
+        </div>
+        <div class="countdown-display">
+          <div class="countdown-num" id="sponsorCountdown">38</div>
+          <div class="countdown-label">Days to Opening</div>
+        </div>
+      </div>
+      <div class="dept-header-note">
+        The Sponsorship Director owns all revenue that isn't ticket sales. Builds the deck, identifies prospects, makes the ask, closes agreements, and ensures sponsor recognition is delivered as promised.
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi-tile green">
+          <div class="kpi-label">Closed</div>
+          <div class="kpi-value" id="spClosedVal">$4,750</div>
+          <div class="kpi-context">5 sponsors · 79% of target</div>
+        </div>
+        <div class="kpi-tile gold">
+          <div class="kpi-label">In Proposal</div>
+          <div class="kpi-value" id="spProposalVal">$1,250</div>
+          <div class="kpi-context">2 active proposals</div>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-label">In Outreach</div>
+          <div class="kpi-value" id="spOutreachVal">$2,400</div>
+          <div class="kpi-context">10 prospects engaged</div>
+        </div>
+        <div class="kpi-tile ink">
+          <div class="kpi-label">Target</div>
+          <div class="kpi-value" id="spTargetVal">$6,000</div>
+          <div class="kpi-context">Set in Week 1 budget meeting</div>
+        </div>
+      </div>
+
+      <div class="dash-card full" style="margin-bottom: 1.25rem;">
+        <div class="dash-card-header">
+          <div class="dash-card-title">Full Sponsorship Pipeline</div>
+          <div class="dash-card-sub">Prospects → Contacted → Proposal → Closed</div>
+        </div>
+        <div class="kanban" id="fullKanban"></div>
+      </div>
+
+      <div class="dash-card full">
+        <div class="dash-card-header">
+          <div class="dash-card-title">Closed Sponsor Recognition Status</div>
+          <div class="dash-card-sub">Ensuring every sponsor is thanked</div>
+        </div>
+        <div class="table-scroll">
+
+          <table class="data-table">
+          <thead>
+            <tr><th>Sponsor</th><th class="num">Amount</th><th>Package</th><th>Ad Delivered</th><th>Social Post</th><th>Thank-You</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Edward Jones (Bel Air)</strong></td><td class="num">$1,500</td><td>Playbill full page</td><td><span class="pill green">✓ Approved</span></td><td><span class="pill green">✓ Posted</span></td><td><span class="pill gold">Pending</span></td></tr>
+            <tr><td><strong>Mountain Branch Golf</strong></td><td class="num">$1,000</td><td>Program spread</td><td><span class="pill green">✓ Approved</span></td><td><span class="pill green">✓ Posted</span></td><td><span class="pill green">✓ Sent</span></td></tr>
+            <tr><td><strong>Tower Realty</strong></td><td class="num">$1,000</td><td>Half page</td><td><span class="pill gold">In design</span></td><td><span class="pill gray">Scheduled</span></td><td><span class="pill gold">Pending</span></td></tr>
+            <tr><td><strong>Vinny's Pizza</strong></td><td class="num">$750</td><td>Quarter page</td><td><span class="pill green">✓ Approved</span></td><td><span class="pill green">✓ Posted</span></td><td><span class="pill green">✓ Sent</span></td></tr>
+            <tr><td><strong>Harford Honda</strong></td><td class="num">$500</td><td>Program listing</td><td><span class="pill green">✓ Approved</span></td><td><span class="pill gray">Scheduled</span></td><td><span class="pill gold">Pending</span></td></tr>
+          </tbody>
+        </table>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ MARKETING / SOCIAL REPORT ============ -->
+    <div class="view" id="view-marketing">
+      <div class="content-header">
+        <div class="content-title-block">
+          <div class="content-eyebrow">Department Report</div>
+          <h1 class="content-title">Marketing <em>&amp;</em> Social</h1>
+          <div class="content-sub">Owner: Priya Nair · Marketing Director · With Social Media Lead and Design Team</div>
+        </div>
+        <div class="countdown-display">
+          <div class="countdown-num" id="mktCountdown">38</div>
+          <div class="countdown-label">Days to Opening</div>
+        </div>
+      </div>
+      <div class="dept-header-note">
+        Marketing owns overall strategy and the campaign calendar. The Social Media Lead runs daily posting and engagement tracking. The Design Team produces posters, social graphics, program design, and sponsor recognition assets.
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi-tile">
+          <div class="kpi-label">Total Followers</div>
+          <div class="kpi-value" id="mkTotalFollowers">2,823</div>
+          <div class="kpi-context" id="mkTotalDelta"><span class="kpi-delta">+257</span> in last 7 days</div>
+        </div>
+        <div class="kpi-tile gold">
+          <div class="kpi-label">Weekly Reach</div>
+          <div class="kpi-value" id="mkReach">18,420</div>
+          <div class="kpi-context">Across three platforms</div>
+        </div>
+        <div class="kpi-tile green">
+          <div class="kpi-label">Engagement Rate</div>
+          <div class="kpi-value" id="mkEng">7.2%</div>
+          <div class="kpi-context">Above 3% campaign benchmark</div>
+        </div>
+        <div class="kpi-tile ink">
+          <div class="kpi-label">Ticket Link Clicks</div>
+          <div class="kpi-value" id="mkClicks">284</div>
+          <div class="kpi-context">Driving to the Ludus page</div>
+        </div>
+      </div>
+
+      <div class="dash-card full" style="margin-bottom: 1.25rem;">
+        <div class="dash-card-header">
+          <div class="dash-card-title">Recent Posts Performance</div>
+          <div class="dash-card-sub">Last 7 days across all platforms</div>
+        </div>
+        <div class="table-scroll">
+
+          <table class="data-table">
+          <thead>
+            <tr><th>Post</th><th>Platform</th><th>Type</th><th class="num">Reach</th><th class="num">Engagement</th><th class="num">Link Clicks</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Opening number rehearsal reel</td><td>TikTok</td><td>Video · 0:47</td><td class="num">6,820</td><td class="num">9.1%</td><td class="num">92</td></tr>
+            <tr><td>Meet the Drowsy Chaperone cast</td><td>Instagram</td><td>Carousel</td><td class="num">3,240</td><td class="num">8.4%</td><td class="num">61</td></tr>
+            <tr><td>Behind-the-scenes costume fitting</td><td>Instagram</td><td>Reel</td><td class="num">2,890</td><td class="num">7.8%</td><td class="num">44</td></tr>
+            <tr><td>Director's note + pre-sale link</td><td>Facebook</td><td>Post</td><td class="num">2,110</td><td class="num">6.2%</td><td class="num">38</td></tr>
+            <tr><td>Countdown graphic: 40 days</td><td>Instagram Story</td><td>Story</td><td class="num">1,840</td><td class="num">5.5%</td><td class="num">28</td></tr>
+            <tr><td>Sponsor spotlight: Mountain Branch</td><td>Instagram</td><td>Post</td><td class="num">1,520</td><td class="num">4.3%</td><td class="num">21</td></tr>
+          </tbody>
+        </table>
+
+        </div>
+      </div>
+
+      <div class="dash-grid">
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <div class="dash-card-title">Campaign Calendar</div>
+            <div class="dash-card-sub">Next 10 days</div>
+          </div>
+          <div class="table-scroll">
+
+            <table class="data-table">
+            <thead><tr><th>Date</th><th>Platform</th><th>Content</th></tr></thead>
+            <tbody>
+              <tr><td>Wed</td><td>Instagram</td><td>Poster reveal with Design Team</td></tr>
+              <tr><td>Thu</td><td>TikTok</td><td>Dance break rehearsal clip</td></tr>
+              <tr><td>Fri</td><td>FB + IG</td><td>Press release + Aegis coverage</td></tr>
+              <tr><td>Sat</td><td>TikTok</td><td>Behind-the-scenes set build</td></tr>
+              <tr><td>Mon</td><td>IG Story</td><td>Countdown: 30 days</td></tr>
+              <tr><td>Tue</td><td>Instagram</td><td>Sponsor spotlight: Edward Jones</td></tr>
+              <tr><td>Wed</td><td>TikTok</td><td>"A day in the life of tech week"</td></tr>
+            </tbody>
+          </table>
+
+          </div>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <div class="dash-card-title">Design Queue</div>
+            <div class="dash-card-sub">Active assets in production</div>
+          </div>
+          <div class="table-scroll">
+
+            <table class="data-table">
+            <thead><tr><th>Asset</th><th>Owner</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>Show poster (final)</td><td>Alex L.</td><td><span class="pill green">✓ Approved</span></td></tr>
+              <tr><td>Program cover</td><td>Alex L.</td><td><span class="pill gold">In review</span></td></tr>
+              <tr><td>Tower Realty ad</td><td>Jamie S.</td><td><span class="pill gold">In design</span></td></tr>
+              <tr><td>Lobby signage pack</td><td>Jamie S.</td><td><span class="pill gray">Queued</span></td></tr>
+              <tr><td>Countdown graphic set</td><td>Alex L.</td><td><span class="pill green">✓ Done</span></td></tr>
+              <tr><td>Thank-you sponsor cards</td><td>Jamie S.</td><td><span class="pill gray">Queued</span></td></tr>
+            </tbody>
+          </table>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ GUEST SERVICES REPORT ============ -->
+    <div class="view" id="view-guestservices">
+      <div class="content-header">
+        <div class="content-title-block">
+          <div class="content-eyebrow">Department Report</div>
+          <h1 class="content-title">Guest <em>Services</em></h1>
+          <div class="content-sub">Owner: Zara Thompson · Guest Services Lead</div>
+        </div>
+        <div class="countdown-display">
+          <div class="countdown-num" id="gsCountdown">38</div>
+          <div class="countdown-label">Days to Opening</div>
+        </div>
+      </div>
+      <div class="dept-header-note">
+        Guest Services owns the audience experience from arrival through exit. Ushers, concessions, program distribution, lobby experience, and the first line of relationship with season ticket holders and VIP guests.
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi-tile gold">
+          <div class="kpi-label">Ushers Recruited</div>
+          <div class="kpi-value">18</div>
+          <div class="kpi-context">Target 24 · 6 open slots</div>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-label">VIP Guests</div>
+          <div class="kpi-value">12</div>
+          <div class="kpi-context">Sponsors, press, admin</div>
+        </div>
+        <div class="kpi-tile green">
+          <div class="kpi-label">Concession Revenue Goal</div>
+          <div class="kpi-value">$1,200</div>
+          <div class="kpi-context">$3 avg per attendee</div>
+        </div>
+        <div class="kpi-tile ink">
+          <div class="kpi-label">Lobby Readiness</div>
+          <div class="kpi-value">62%</div>
+          <div class="kpi-context">Signage, flow, VIP check-in</div>
+        </div>
+      </div>
+
+      <div class="dash-card full" style="margin-bottom: 1.25rem;">
+        <div class="dash-card-header">
+          <div class="dash-card-title">Usher Schedule</div>
+          <div class="dash-card-sub">Per performance · 6 ushers per night</div>
+        </div>
+        <div class="table-scroll">
+
+          <table class="data-table">
+          <thead>
+            <tr><th>Performance</th><th>Confirmed</th><th>Pending</th><th>Open</th><th>Lead Usher</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Thu · Opening Night</td><td>6 of 6</td><td>—</td><td>—</td><td>Marcus Hill</td></tr>
+            <tr><td>Fri · Second Night</td><td>5 of 6</td><td>1</td><td>—</td><td>Sofia Ramirez</td></tr>
+            <tr><td>Sat Matinee</td><td>4 of 6</td><td>1</td><td>1</td><td>Marcus Hill</td></tr>
+            <tr><td>Sat Evening · Closing</td><td>3 of 6</td><td>—</td><td>3</td><td>Open</td></tr>
+          </tbody>
+        </table>
+
+        </div>
+      </div>
+
+      <div class="dash-grid">
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <div class="dash-card-title">VIP &amp; Press List</div>
+            <div class="dash-card-sub">Reserved seating &amp; special welcome</div>
+          </div>
+          <div class="table-scroll">
+
+            <table class="data-table">
+            <thead><tr><th>Guest</th><th>Organization</th><th>Night</th></tr></thead>
+            <tbody>
+              <tr><td>Jim Harper</td><td>The Aegis (reviewer)</td><td>Opening</td></tr>
+              <tr><td>Dr. Susan Kay</td><td>HCPS Fine Arts Coord.</td><td>Opening</td></tr>
+              <tr><td>Principal M. Davies</td><td>C. Milton Wright HS</td><td>Opening</td></tr>
+              <tr><td>Edward Jones team (4)</td><td>Title Sponsor</td><td>Opening</td></tr>
+              <tr><td>Mountain Branch (2)</td><td>Sponsor</td><td>Friday</td></tr>
+              <tr><td>Tower Realty (2)</td><td>Sponsor</td><td>Friday</td></tr>
+            </tbody>
+          </table>
+
+          </div>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <div class="dash-card-title">Lobby &amp; Front-of-House Checklist</div>
+            <div class="dash-card-sub">Readiness by opening night</div>
+          </div>
+          <ul class="action-list">
+            <li class="action-item done"><div class="action-check done"></div><div class="action-task">Confirm concessions menu &amp; pricing</div><div class="action-owner">GS</div><div class="action-due ok">Done</div></li>
+            <li class="action-item done"><div class="action-check done"></div><div class="action-task">Order program printing (800 copies)</div><div class="action-owner">GS</div><div class="action-due ok">Done</div></li>
+            <li class="action-item"><div class="action-check"></div><div class="action-task">Finalize lobby signage package</div><div class="action-owner">GS</div><div class="action-due">W13</div></li>
+            <li class="action-item"><div class="action-check"></div><div class="action-task">VIP check-in table setup plan</div><div class="action-owner">GS</div><div class="action-due">W13</div></li>
+            <li class="action-item"><div class="action-check"></div><div class="action-task">Usher orientation &amp; walk-through</div><div class="action-owner">GS</div><div class="action-due">W15</div></li>
+            <li class="action-item"><div class="action-check"></div><div class="action-task">Concession volunteer schedule</div><div class="action-owner">GS</div><div class="action-due">W14</div></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ ACTION ITEMS REPORT ============ -->
+    <div class="view" id="view-actions">
+      <div class="content-header">
+        <div class="content-title-block">
+          <div class="content-eyebrow">Department Report</div>
+          <h1 class="content-title">Action <em>Items</em></h1>
+          <div class="content-sub" id="actionsOwnerLine">Owner: Maya Richards · Student Producer</div>
+        </div>
+        <div class="countdown-display">
+          <div class="countdown-num" id="actionCountdown">38</div>
+          <div class="countdown-label">Days to Opening</div>
+        </div>
+      </div>
+      <div class="dept-header-note">
+        The Student Producer maintains the master action list. Each item has an owner and a due date. Monday standups review progress; Friday check-ins close the loop.
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi-tile green">
+          <div class="kpi-label">Complete This Week</div>
+          <div class="kpi-value" id="actionsDone">3</div>
+          <div class="kpi-context">Delivered on or before due</div>
+        </div>
+        <div class="kpi-tile gold">
+          <div class="kpi-label">In Progress</div>
+          <div class="kpi-value" id="actionsOpen">5</div>
+          <div class="kpi-context">Tracking to due dates</div>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-label">Overdue</div>
+          <div class="kpi-value" id="actionsLate">0</div>
+          <div class="kpi-context">Clean week</div>
+        </div>
+        <div class="kpi-tile ink">
+          <div class="kpi-label">Owners Active</div>
+          <div class="kpi-value">7</div>
+          <div class="kpi-context">All departments contributing</div>
+        </div>
+      </div>
+
+      <div class="dash-card full">
+        <div class="dash-card-header">
+          <div class="dash-card-title" id="fullActionsTitle">Full Action Log · Week 11</div>
+          <div class="dash-card-sub">Standing items plus this week's deliverables</div>
+        </div>
+        <ul class="action-list" id="fullActionList"></ul>
+      </div>
+    </div>
+
+    <!-- ============ RESOURCES ============ -->
+    <div class="view" id="view-resources">
+      <div class="content-header">
+        <div class="content-title-block">
+          <div class="content-eyebrow">Program</div>
+          <h1 class="content-title"><em>Resources</em></h1>
+          <div class="content-sub">Roles, team directory, and training library for The Student Producer Program</div>
+        </div>
+      </div>
+
+      <div class="resources-tabs">
+        <button class="res-tab active" data-tab="roles">Roles &amp; Job Descriptions</button>
+        <button class="res-tab" data-tab="directory">Team Directory</button>
+        <button class="res-tab" data-tab="training">Training &amp; Updates</button>
+      </div>
+
+      <!-- ============ ROLES PANEL ============ -->
+      <div class="res-panel active" id="res-roles">
+        <div class="dept-header-note" style="margin-bottom: 2rem;">
+          Each role is defined with its core responsibilities, weekly time commitment, success criteria, and credential deliverables. These descriptions double as recruiting material for next year's team.
+        </div>
+
+        <div class="role-grid">
+
+          <!-- Student Producer -->
+          <div class="role-card-resource">
+            <div class="role-header">
+              <div class="role-title-block">
+                <div class="role-number-small">01</div>
+                <div class="role-title">Student Producer</div>
+                <div class="role-current">Current: Maya Richards</div>
+              </div>
+              <div class="role-meta">
+                <div class="role-meta-label">Commitment</div>
+                <div class="role-meta-value">6–10 hrs/wk</div>
+              </div>
+            </div>
+            <div class="role-summary">
+              Single point of accountability for the business side of the production. Owns the team, the timeline, and the relationship with the director.
+            </div>
+            <div class="role-section">
+              <div class="role-section-title">Responsibilities</div>
+              <ul class="role-section-list">
+                <li>Run weekly all-hands standup and producer meeting</li>
+                <li>Own the master production timeline</li>
+                <li>Approve budget allocations and major marketing decisions</li>
+                <li>Serve as liaison to director, advisor, and school administration</li>
+                <li>Write the closing report and deliver the final presentation</li>
+              </ul>
+            </div>
+            <div class="role-section">
+              <div class="role-section-title">Credential Deliverable</div>
+              <ul class="role-section-list">
+                <li>Closing report with quantified season outcomes</li>
+                <li>Executive summary for the school administration</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Assistant Producer -->
+          <div class="role-card-resource">
+            <div class="role-header">
+              <div class="role-title-block">
+                <div class="role-number-small">02</div>
+                <div class="role-title">Assistant Producer</div>
+                <div class="role-current">Current: Dev Patel</div>
+              </div>
+              <div class="role-meta">
+                <div class="role-meta-label">Commitment</div>
+                <div class="role-meta-value">4–7 hrs/wk</div>
+              </div>
+            </div>
+            <div class="role-summary">
+              Operational backbone of the team. Keeps the schedule, fills gaps, and serves as the natural succession plan for the producer role the following year.
+            </div>
+            <div class="role-section">
+              <div class="role-section-title">Responsibilities</div>
+              <ul class="role-section-list">
+                <li>Own the action item board and deadline tracking</li>
+                <li>Support any department lead in execution as needed</li>
+                <li>Run standups in the producer's absence</li>
+                <li>Shadow the producer in preparation for next season</li>
+              </ul>
+            </div>
+            <div class="role-section">
+              <div class="role-section-title">Credential Deliverable</div>
+              <ul class="role-section-list">
+                <li>Season-long action tracker with completion metrics</li>
+                <li>Succession handoff document</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Marketing Director -->
+          <div class="role-card-resource gold">
+            <div class="role-header">
+              <div class="role-title-block">
+                <div class="role-number-small">03</div>
+                <div class="role-title">Marketing Director</div>
+                <div class="role-current">Current: Priya Nair</div>
+              </div>
+              <div class="role-meta">
+                <div class="role-meta-label">Commitment</div>
+                <div class="role-meta-value">5–8 hrs/wk</div>
+              </div>
+            </div>
+            <div class="role-summary">
+              Owns the overall marketing strategy and campaign calendar. Supervises the Social Media Lead and Design Team. Sets messaging and defines audience segments.
+            </div>
+            <div class="role-section">
+              <div class="role-section-title">Responsibilities</div>
+              <ul class="role-section-list">
+                <li>Build and execute the multi-week campaign calendar</li>
+                <li>Define audience segments and messaging for each</li>
+                <li>Supervise social media and design team output</li>
+                <li>Adjust strategy based on ticket sales data</li>
+                <li>Coordinate press outreach and community partnerships</li>
+              </ul>
+            </div>
+            <div class="role-section">
+              <div class="role-section-title">Credential Deliverable</div>
+              <ul class="role-section-list">
+                <li>Full campaign recap with analytics and outcomes</li>
+                <li>Marketing strategy memo for next year's team</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Sponsorship Director -->
+          <div class="role-card-resource">
+            <div class="role-header">
+              <div class="role-title-block">
+                <div class="role-number-small">04</div>
+                <div class="role-title">Sponsorship Director</div>
+                <div class="role-current">Current: Eli Watson</div>
+              </div>
+              <div class="role-meta">
+                <div class="role-meta-label">Commitment</div>
+                <div class="role-meta-value">5–8 hrs/wk</div>
+              </div>
+            </div>
+            <div class="role-summary">
+              Owns all non-ticket revenue. Builds the deck, identifies prospects, makes asks, closes agreements, and ensures sponsor recognition is delivered as promised.
+            </div>
+            <div class="role-section">
+              <div class="role-section-title">Responsibilities</div>
+              <ul class="role-section-list">
+                <li>Build prospect list and outreach cadence</li>
+                <li>Develop and maintain the sponsorship deck</li>
+                <li>Close sponsor agreements and collect commitments</li>
+                <li>Coordinate recognition deliverables (ads, social posts)</li>
+                <li>Send thank-you packets at close of run</li>
+              </ul>
+            </div>
+            <div class="role-section">
+              <div class="role-section-title">Credential Deliverable</div>
+              <ul class="role-section-list">
+                <li>Closed sponsor portfolio with total dollars raised</li>
+                <li>Thank-you packet samples and recognition proof-of-delivery</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Finance Lead -->
+          <div class="role-card-resource gold">
+            <div class="role-header">
+              <div class="role-title-block">
+                <div class="role-number-small">05</div>
+                <div class="role-title">Finance Lead</div>
+                <div class="role-current">Current: Jordan Park</div>
+              </div>
+              <div class="role-meta">
+                <div class="role-meta-label">Commitment</div>
+                <div class="role-meta-value">3–5 hrs/wk</div>
+              </div>
+            </div>
+            <div class="role-summary">
+              Owns the production budget. Tracks expenses against plan, reconciles ticket revenue and sponsorship income, produces the weekly financial snapshot.
+            </div>
+            <div class="role-section">
+              <div class="role-section-title">Responsibilities</div>
+              <ul class="role-section-list">
+                <li>Build opening budget with director in Week 1</li>
+                <li>Run weekly budget-vs-actual reconciliation</li>
+                <li>Track ticket revenue and sponsorship income daily</li>
+                <li>Produce the closing P&amp;L and variance report</li>
+                <li>Present financial snapshot at Monday standup</li>
+              </ul>
+            </div>
+            <div class="role-section">
+              <div class="role-section-title">Credential Deliverable</div>
+              <ul class="role-section-list">
+                <li>Final reconciled P&amp;L with variance analysis</li>
+                <li>Weekly budget snapshots compiled as season archive</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Box Office Manager -->
+          <div class="role-card-resource">
+            <div class="role-header">
+              <div class="role-title-block">
+                <div class="role-number-small">06</div>
+                <div class="role-title">Box Office Manager</div>
+                <div class="role-current">Current: Aaliyah Chen</div>
+              </div>
+              <div class="role-meta">
+                <div class="role-meta-label">Commitment</div>
+                <div class="role-meta-value">3–6 hrs/wk</div>
+              </div>
+            </div>
+            <div class="role-summary">
+              Owns ticket sales operations. Manages the ticketing platform, runs pre-sale and at-the-door, reconciles nightly, distributes the daily sales report.
+            </div>
+            <div class="role-section">
+              <div class="role-section-title">Responsibilities</div>
+              <ul class="role-section-list">
+                <li>Configure and maintain the ticketing platform</li>
+                <li>Test the purchase flow and at-the-door backup</li>
+                <li>Distribute daily sales reports during sales window</li>
+                <li>Run nightly reconciliation during the show run</li>
+                <li>Track per-performance inventory and pacing</li>
+              </ul>
+            </div>
+            <div class="role-section">
+              <div class="role-section-title">Credential Deliverable</div>
+              <ul class="role-section-list">
+                <li>Complete sales log with channel breakdown</li>
+                <li>Per-performance fill rate analysis</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Guest Services Lead -->
+          <div class="role-card-resource ink">
+            <div class="role-header">
+              <div class="role-title-block">
+                <div class="role-number-small">07</div>
+                <div class="role-title">Guest Services Lead</div>
+                <div class="role-current">Current: Zara Thompson</div>
+              </div>
+              <div class="role-meta">
+                <div class="role-meta-label">Commitment</div>
+                <div class="role-meta-value">3–6 hrs/wk</div>
+              </div>
+            </div>
+            <div class="role-summary">
+              Owns the audience experience from arrival through exit. Ushers, concessions, program distribution, VIP hospitality, and lobby flow.
+            </div>
+            <div class="role-section">
+              <div class="role-section-title">Responsibilities</div>
+              <ul class="role-section-list">
+                <li>Recruit and schedule ushers across all performances</li>
+                <li>Plan lobby layout, signage, and VIP check-in</li>
+                <li>Coordinate concession volunteers and inventory</li>
+                <li>Manage VIP and press guest list</li>
+                <li>Own front-of-house readiness by opening night</li>
+              </ul>
+            </div>
+            <div class="role-section">
+              <div class="role-section-title">Credential Deliverable</div>
+              <ul class="role-section-list">
+                <li>Front-of-house operations manual</li>
+                <li>Post-show hospitality recap and VIP feedback</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Social Media Lead -->
+          <div class="role-card-resource gold">
+            <div class="role-header">
+              <div class="role-title-block">
+                <div class="role-number-small">08</div>
+                <div class="role-title">Social Media Lead</div>
+                <div class="role-current">Current: Marcus Lee</div>
+              </div>
+              <div class="role-meta">
+                <div class="role-meta-label">Commitment</div>
+                <div class="role-meta-value">4–7 hrs/wk</div>
+              </div>
+            </div>
+            <div class="role-summary">
+              Reports to the Marketing Director. Owns daily posting across chosen platforms, responds to comments, tracks engagement metrics, produces content with the Design Team.
+            </div>
+            <div class="role-section">
+              <div class="role-section-title">Responsibilities</div>
+              <ul class="role-section-list">
+                <li>Post daily across Instagram, TikTok, and Facebook</li>
+                <li>Respond to comments and DMs in a timely way</li>
+                <li>Capture behind-the-scenes content at rehearsals</li>
+                <li>Track reach, engagement, and ticket-link clicks</li>
+                <li>Coordinate with Design on visual assets</li>
+              </ul>
+            </div>
+            <div class="role-section">
+              <div class="role-section-title">Credential Deliverable</div>
+              <ul class="role-section-list">
+                <li>Campaign analytics report with top-performing posts</li>
+                <li>Content library handed to next year's team</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Design Team -->
+          <div class="role-card-resource ink">
+            <div class="role-header">
+              <div class="role-title-block">
+                <div class="role-number-small">09</div>
+                <div class="role-title">Design Team</div>
+                <div class="role-current">Current: Alex Lin &amp; Jamie Stone</div>
+              </div>
+              <div class="role-meta">
+                <div class="role-meta-label">Commitment</div>
+                <div class="role-meta-value">3–6 hrs/wk</div>
+              </div>
+            </div>
+            <div class="role-summary">
+              Reports to the Marketing Director. Produces posters, social graphics, program design, sponsor recognition assets, and all print and digital marketing collateral.
+            </div>
+            <div class="role-section">
+              <div class="role-section-title">Responsibilities</div>
+              <ul class="role-section-list">
+                <li>Design the primary show poster and marketing visuals</li>
+                <li>Produce sponsor ads for playbill and program</li>
+                <li>Create social graphics and countdown assets</li>
+                <li>Design lobby signage and front-of-house materials</li>
+                <li>Maintain brand consistency across all assets</li>
+              </ul>
+            </div>
+            <div class="role-section">
+              <div class="role-section-title">Credential Deliverable</div>
+              <ul class="role-section-list">
+                <li>Complete design portfolio from the production</li>
+                <li>Brand guide and template library for next year</li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ============ DIRECTORY PANEL ============ -->
+      <div class="res-panel" id="res-directory">
+        <div class="dept-header-note" style="margin-bottom: 2rem;">
+          Contact information for the current production team. Everyone should know how to reach each other quickly — especially in the final weeks before opening.
+        </div>
+
+        <div class="directory-grid">
+
+          <div class="directory-card">
+            <div class="directory-avatar">MR</div>
+            <div class="directory-info">
+              <div class="directory-name">Maya Richards</div>
+              <div class="directory-role">Student Producer</div>
+              <div class="directory-contact">
+                <div><span class="contact-icon">✉</span><a href="mailto:maya.richards@cmwhs.example">maya.richards@cmwhs.example</a></div>
+                <div><span class="contact-icon">☎</span><a href="tel:4105550142">(410) 555-0142</a></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="directory-card">
+            <div class="directory-avatar gold">DP</div>
+            <div class="directory-info">
+              <div class="directory-name">Dev Patel</div>
+              <div class="directory-role">Assistant Producer</div>
+              <div class="directory-contact">
+                <div><span class="contact-icon">✉</span><a href="mailto:dev.patel@cmwhs.example">dev.patel@cmwhs.example</a></div>
+                <div><span class="contact-icon">☎</span><a href="tel:4105550187">(410) 555-0187</a></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="directory-card">
+            <div class="directory-avatar">PN</div>
+            <div class="directory-info">
+              <div class="directory-name">Priya Nair</div>
+              <div class="directory-role">Marketing Director</div>
+              <div class="directory-contact">
+                <div><span class="contact-icon">✉</span><a href="mailto:priya.nair@cmwhs.example">priya.nair@cmwhs.example</a></div>
+                <div><span class="contact-icon">☎</span><a href="tel:4105550216">(410) 555-0216</a></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="directory-card">
+            <div class="directory-avatar">EW</div>
+            <div class="directory-info">
+              <div class="directory-name">Eli Watson</div>
+              <div class="directory-role">Sponsorship Director</div>
+              <div class="directory-contact">
+                <div><span class="contact-icon">✉</span><a href="mailto:eli.watson@cmwhs.example">eli.watson@cmwhs.example</a></div>
+                <div><span class="contact-icon">☎</span><a href="tel:4105550173">(410) 555-0173</a></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="directory-card">
+            <div class="directory-avatar gold">JP</div>
+            <div class="directory-info">
+              <div class="directory-name">Jordan Park</div>
+              <div class="directory-role">Finance Lead</div>
+              <div class="directory-contact">
+                <div><span class="contact-icon">✉</span><a href="mailto:jordan.park@cmwhs.example">jordan.park@cmwhs.example</a></div>
+                <div><span class="contact-icon">☎</span><a href="tel:4105550119">(410) 555-0119</a></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="directory-card">
+            <div class="directory-avatar">AC</div>
+            <div class="directory-info">
+              <div class="directory-name">Aaliyah Chen</div>
+              <div class="directory-role">Box Office Manager</div>
+              <div class="directory-contact">
+                <div><span class="contact-icon">✉</span><a href="mailto:aaliyah.chen@cmwhs.example">aaliyah.chen@cmwhs.example</a></div>
+                <div><span class="contact-icon">☎</span><a href="tel:4105550164">(410) 555-0164</a></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="directory-card">
+            <div class="directory-avatar ink">ZT</div>
+            <div class="directory-info">
+              <div class="directory-name">Zara Thompson</div>
+              <div class="directory-role">Guest Services Lead</div>
+              <div class="directory-contact">
+                <div><span class="contact-icon">✉</span><a href="mailto:zara.thompson@cmwhs.example">zara.thompson@cmwhs.example</a></div>
+                <div><span class="contact-icon">☎</span><a href="tel:4105550209">(410) 555-0209</a></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="directory-card">
+            <div class="directory-avatar gold">ML</div>
+            <div class="directory-info">
+              <div class="directory-name">Marcus Lee</div>
+              <div class="directory-role">Social Media Lead</div>
+              <div class="directory-contact">
+                <div><span class="contact-icon">✉</span><a href="mailto:marcus.lee@cmwhs.example">marcus.lee@cmwhs.example</a></div>
+                <div><span class="contact-icon">☎</span><a href="tel:4105550238">(410) 555-0238</a></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="directory-card">
+            <div class="directory-avatar ink">AL</div>
+            <div class="directory-info">
+              <div class="directory-name">Alex Lin</div>
+              <div class="directory-role">Design Team</div>
+              <div class="directory-contact">
+                <div><span class="contact-icon">✉</span><a href="mailto:alex.lin@cmwhs.example">alex.lin@cmwhs.example</a></div>
+                <div><span class="contact-icon">☎</span><a href="tel:4105550195">(410) 555-0195</a></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="directory-card">
+            <div class="directory-avatar ink">JS</div>
+            <div class="directory-info">
+              <div class="directory-name">Jamie Stone</div>
+              <div class="directory-role">Design Team</div>
+              <div class="directory-contact">
+                <div><span class="contact-icon">✉</span><a href="mailto:jamie.stone@cmwhs.example">jamie.stone@cmwhs.example</a></div>
+                <div><span class="contact-icon">☎</span><a href="tel:4105550256">(410) 555-0256</a></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="directory-card">
+            <div class="directory-avatar green">KB</div>
+            <div class="directory-info">
+              <div class="directory-name">Ms. K. Bennett</div>
+              <div class="directory-role">Faculty Advisor</div>
+              <div class="directory-contact">
+                <div><span class="contact-icon">✉</span><a href="mailto:kbennett@cmwhs.example">kbennett@cmwhs.example</a></div>
+                <div><span class="contact-icon">☎</span><a href="tel:4105550101">(410) 555-0101</a></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="directory-card">
+            <div class="directory-avatar green">TD</div>
+            <div class="directory-info">
+              <div class="directory-name">Mr. T. Daniels</div>
+              <div class="directory-role">Theater Director</div>
+              <div class="directory-contact">
+                <div><span class="contact-icon">✉</span><a href="mailto:tdaniels@cmwhs.example">tdaniels@cmwhs.example</a></div>
+                <div><span class="contact-icon">☎</span><a href="tel:4105550102">(410) 555-0102</a></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ============ TRAINING PANEL ============ -->
+      <div class="res-panel" id="res-training">
+        <div class="dept-header-note" style="margin-bottom: 1.5rem;">
+          The SP² training library. Onboarding modules, role-specific guides, templates, and program updates. New content is added each season.
+        </div>
+
+        <div class="training-filter">
+          <button class="training-filter-btn active">All</button>
+          <button class="training-filter-btn">Onboarding</button>
+          <button class="training-filter-btn">Role Training</button>
+          <button class="training-filter-btn">Templates</button>
+          <button class="training-filter-btn">Updates</button>
+        </div>
+
+        <div class="training-grid">
+
+          <div class="training-card">
+            <div class="training-thumb video"></div>
+            <div class="training-meta">
+              <div class="training-type-row">
+                <div class="training-type">Onboarding · Video</div>
+                <div class="training-status available">Available</div>
+              </div>
+              <div class="training-title">Welcome to SP²</div>
+              <div class="training-desc">12-minute overview of the program, the team structure, and what a season looks like. Every new team member watches this first.</div>
+              <div class="training-footer">12:04 · Updated Jan 2026</div>
+            </div>
+          </div>
+
+          <div class="training-card">
+            <div class="training-thumb video"></div>
+            <div class="training-meta">
+              <div class="training-type-row">
+                <div class="training-type">Onboarding · Video</div>
+                <div class="training-status available">Available</div>
+              </div>
+              <div class="training-title">Running Your First Standup</div>
+              <div class="training-desc">How to facilitate the Monday all-hands meeting. Agenda structure, how to manage time, how to drive decisions.</div>
+              <div class="training-footer">8:22 · For Student Producers</div>
+            </div>
+          </div>
+
+          <div class="training-card">
+            <div class="training-thumb template"></div>
+            <div class="training-meta">
+              <div class="training-type-row">
+                <div class="training-type">Template · Slides</div>
+                <div class="training-status available">Available</div>
+              </div>
+              <div class="training-title">Sponsorship Deck Template</div>
+              <div class="training-desc">10-slide deck with editable placeholders. Includes show description, audience demographics, recognition packages, and pricing tiers.</div>
+              <div class="training-footer">Google Slides · 10 slides</div>
+            </div>
+          </div>
+
+          <div class="training-card">
+            <div class="training-thumb template"></div>
+            <div class="training-meta">
+              <div class="training-type-row">
+                <div class="training-type">Template · Spreadsheet</div>
+                <div class="training-status available">Available</div>
+              </div>
+              <div class="training-title">Budget &amp; P&amp;L Workbook</div>
+              <div class="training-desc">Four-tab Google Sheet: budget vs. actual, ticket sales log, sponsorship pipeline, and auto-calculating closing P&amp;L.</div>
+              <div class="training-footer">Google Sheets · Finance Lead</div>
+            </div>
+          </div>
+
+          <div class="training-card">
+            <div class="training-thumb doc"></div>
+            <div class="training-meta">
+              <div class="training-type-row">
+                <div class="training-type">Role Training · Guide</div>
+                <div class="training-status available">Available</div>
+              </div>
+              <div class="training-title">Sponsorship Outreach Playbook</div>
+              <div class="training-desc">How to build a prospect list, write the first outreach email, handle objections, and close the ask. Includes scripts.</div>
+              <div class="training-footer">PDF · 14 pages · Sponsorship Director</div>
+            </div>
+          </div>
+
+          <div class="training-card">
+            <div class="training-thumb video"></div>
+            <div class="training-meta">
+              <div class="training-type-row">
+                <div class="training-type">Role Training · Video</div>
+                <div class="training-status available">Available</div>
+              </div>
+              <div class="training-title">Social That Sells Tickets</div>
+              <div class="training-desc">What actually drives ticket link clicks on Instagram and TikTok. Post types, cadence, and how to capture rehearsal content.</div>
+              <div class="training-footer">18:40 · Social Media Lead</div>
+            </div>
+          </div>
+
+          <div class="training-card">
+            <div class="training-thumb template"></div>
+            <div class="training-meta">
+              <div class="training-type-row">
+                <div class="training-type">Template · Calendar</div>
+                <div class="training-status available">Available</div>
+              </div>
+              <div class="training-title">16-Week Campaign Calendar</div>
+              <div class="training-desc">Phase-by-phase marketing calendar with content types, channels, and handoff points pre-filled for the production cycle.</div>
+              <div class="training-footer">Google Sheets · Marketing Director</div>
+            </div>
+          </div>
+
+          <div class="training-card">
+            <div class="training-thumb doc"></div>
+            <div class="training-meta">
+              <div class="training-type-row">
+                <div class="training-type">Role Training · Guide</div>
+                <div class="training-status available">Available</div>
+              </div>
+              <div class="training-title">Front-of-House Operations</div>
+              <div class="training-desc">Lobby setup, usher orientation, VIP check-in, concession flow, and emergency protocols. Printable pre-show checklist included.</div>
+              <div class="training-footer">PDF · 9 pages · Guest Services</div>
+            </div>
+          </div>
+
+          <div class="training-card">
+            <div class="training-thumb video"></div>
+            <div class="training-meta">
+              <div class="training-type-row">
+                <div class="training-type">Role Training · Video</div>
+                <div class="training-status dev">In Development</div>
+              </div>
+              <div class="training-title">Ticket Pricing Strategy</div>
+              <div class="training-desc">How to set prices, when to offer discounts, and what to do if sales are lagging. Case studies from pilot programs.</div>
+              <div class="training-footer">Est. release: Feb 2026</div>
+            </div>
+          </div>
+
+          <div class="training-card">
+            <div class="training-thumb doc"></div>
+            <div class="training-meta">
+              <div class="training-type-row">
+                <div class="training-type">Role Training · Guide</div>
+                <div class="training-status dev">In Development</div>
+              </div>
+              <div class="training-title">Closing Report Handbook</div>
+              <div class="training-desc">Structure, metrics to include, and sample closing reports from past pilots. Template for the Student Producer's end-of-season deliverable.</div>
+              <div class="training-footer">Est. release: Mar 2026</div>
+            </div>
+          </div>
+
+          <div class="training-card">
+            <div class="training-thumb template"></div>
+            <div class="training-meta">
+              <div class="training-type-row">
+                <div class="training-type">Template · Press</div>
+                <div class="training-status soon">Coming Soon</div>
+              </div>
+              <div class="training-title">Press Release Template</div>
+              <div class="training-desc">Editable press release with local-media distribution list and contact protocol. Pairs with the Marketing campaign calendar.</div>
+              <div class="training-footer">Planned for Spring 2026 cycle</div>
+            </div>
+          </div>
+
+          <div class="training-card">
+            <div class="training-thumb doc"></div>
+            <div class="training-meta">
+              <div class="training-type-row">
+                <div class="training-type">Update · Release Notes</div>
+                <div class="training-status available">Available</div>
+              </div>
+              <div class="training-title">SP² v1.2 Release Notes</div>
+              <div class="training-desc">New mobile dashboard, expanded sponsorship CRM, updated role credentials framework. Published Jan 2026.</div>
+              <div class="training-footer">Latest · Read in 3 min</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+</div>
+
+<script>
+// ============ DATA ============
+const phaseForWeek = (w) => {
+  if (w <= 4) return { name: "Foundation", color: "gold" };
+  if (w <= 8) return { name: "Build", color: "build" };
+  if (w <= 12) return { name: "Campaign", color: "red" };
+  if (w <= 14) return { name: "Push", color: "red-deep" };
+  if (w === 15) return { name: "Execute · Show Run", color: "ink" };
+  return { name: "Close · Reporting", color: "ink-soft" };
+};
+
+// 16 weeks of data. Opening night is end of Week 15. Index 0 = Week 1.
+const weekData = [
+  /* W1 */  { tickets: 0,   ticketRev: 0,     sponsorClosed: 0,    sponsorProposal: 0,    sponsorOutreach: 500,  hoursRecovered: 2,  ig: 420,  tt: 180,  fb: 320,  reach: 800,   eng: 2.1, clicks: 0,   phase: "Foundation", daysToOpen: 105 },
+  /* W2 */  { tickets: 0,   ticketRev: 0,     sponsorClosed: 0,    sponsorProposal: 250,  sponsorOutreach: 800,  hoursRecovered: 5,  ig: 465,  tt: 220,  fb: 340,  reach: 1200,  eng: 2.4, clicks: 0,   phase: "Foundation", daysToOpen: 98 },
+  /* W3 */  { tickets: 0,   ticketRev: 0,     sponsorClosed: 500,  sponsorProposal: 500,  sponsorOutreach: 1200, hoursRecovered: 9,  ig: 520,  tt: 285,  fb: 365,  reach: 1800,  eng: 2.8, clicks: 0,   phase: "Foundation", daysToOpen: 91 },
+  /* W4 */  { tickets: 0,   ticketRev: 0,     sponsorClosed: 750,  sponsorProposal: 1000, sponsorOutreach: 1800, hoursRecovered: 14, ig: 580,  tt: 360,  fb: 390,  reach: 2400,  eng: 3.2, clicks: 0,   phase: "Foundation", daysToOpen: 84 },
+  /* W5 */  { tickets: 0,   ticketRev: 0,     sponsorClosed: 1250, sponsorProposal: 1500, sponsorOutreach: 2200, hoursRecovered: 18, ig: 660,  tt: 440,  fb: 420,  reach: 3500,  eng: 3.8, clicks: 0,   phase: "Build",      daysToOpen: 77 },
+  /* W6 */  { tickets: 0,   ticketRev: 0,     sponsorClosed: 1750, sponsorProposal: 1500, sponsorOutreach: 2400, hoursRecovered: 22, ig: 740,  tt: 520,  fb: 450,  reach: 5200,  eng: 4.5, clicks: 0,   phase: "Build",      daysToOpen: 70 },
+  /* W7 */  { tickets: 18,  ticketRev: 360,   sponsorClosed: 2500, sponsorProposal: 1000, sponsorOutreach: 2400, hoursRecovered: 27, ig: 820,  tt: 600,  fb: 480,  reach: 7800,  eng: 5.1, clicks: 42,  phase: "Build",      daysToOpen: 63 },
+  /* W8 */  { tickets: 58,  ticketRev: 1160,  sponsorClosed: 3000, sponsorProposal: 1250, sponsorOutreach: 2400, hoursRecovered: 32, ig: 920,  tt: 690,  fb: 520,  reach: 9500,  eng: 5.6, clicks: 88,  phase: "Build",      daysToOpen: 56 },
+  /* W9 */  { tickets: 128, ticketRev: 2560,  sponsorClosed: 3500, sponsorProposal: 1250, sponsorOutreach: 2400, hoursRecovered: 36, ig: 1020, tt: 745,  fb: 555,  reach: 12400, eng: 6.1, clicks: 142, phase: "Campaign",   daysToOpen: 49 },
+  /* W10 */ { tickets: 252, ticketRev: 5040,  sponsorClosed: 4000, sponsorProposal: 1250, sponsorOutreach: 2400, hoursRecovered: 42, ig: 1163, tt: 840,  fb: 620,  reach: 15600, eng: 6.8, clicks: 210, phase: "Campaign",   daysToOpen: 45 },
+  /* W11 */ { tickets: 412, ticketRev: 8240,  sponsorClosed: 4750, sponsorProposal: 1250, sponsorOutreach: 2400, hoursRecovered: 47, ig: 1247, tt: 892,  fb: 684,  reach: 18420, eng: 7.2, clicks: 284, phase: "Campaign",   daysToOpen: 38 },
+  /* W12 */ { tickets: 560, ticketRev: 11200, sponsorClosed: 5250, sponsorProposal: 750,  sponsorOutreach: 1800, hoursRecovered: 52, ig: 1340, tt: 985,  fb: 745,  reach: 22100, eng: 7.6, clicks: 358, phase: "Campaign",   daysToOpen: 31 },
+  /* W13 */ { tickets: 684, ticketRev: 13680, sponsorClosed: 5750, sponsorProposal: 250,  sponsorOutreach: 1200, hoursRecovered: 58, ig: 1450, tt: 1110, fb: 790,  reach: 26800, eng: 8.1, clicks: 445, phase: "Push",       daysToOpen: 24 },
+  /* W14 */ { tickets: 758, ticketRev: 15160, sponsorClosed: 6000, sponsorProposal: 0,    sponsorOutreach: 600,  hoursRecovered: 64, ig: 1580, tt: 1250, fb: 830,  reach: 32400, eng: 8.6, clicks: 520, phase: "Push",       daysToOpen: 17 },
+  /* W15 */ { tickets: 794, ticketRev: 15880, sponsorClosed: 6000, sponsorProposal: 0,    sponsorOutreach: 0,    hoursRecovered: 71, ig: 1720, tt: 1420, fb: 875,  reach: 41200, eng: 9.2, clicks: 612, phase: "Execute",    daysToOpen: 3 },
+  /* W16 */ { tickets: 824, ticketRev: 16480, sponsorClosed: 6000, sponsorProposal: 0,    sponsorOutreach: 0,    hoursRecovered: 78, ig: 1845, tt: 1580, fb: 915,  reach: 48600, eng: 9.4, clicks: 724, phase: "Close",      daysToOpen: -4 }
+];
+
+const phaseLabels = {
+  "Foundation": "Foundation Phase",
+  "Build":      "Build Phase",
+  "Campaign":   "Campaign Phase",
+  "Push":       "Push Phase",
+  "Execute":    "Execute · Show Running",
+  "Close":      "Close · Post-Show Reporting"
+};
+
+// Kanban data by week (what the pipeline looks like at each state)
+const kanbanByWeek = {
+  4: {
+    prospects: [
+      {name: "Bel Air Orthodontics", amt: "Target · $500"},
+      {name: "Harford Coffee Co.", amt: "Target · $250"},
+      {name: "Main Street Dental", amt: "Target · $500"},
+      {name: "Mountain Branch Golf", amt: "Target · $1,000"},
+      {name: "Edward Jones (Bel Air)", amt: "Target · $1,500"},
+      {name: "Tower Realty", amt: "Target · $1,000"}
+    ],
+    contacted: [
+      {name: "Vinny's Pizza", amt: "Intro sent · $750"}
+    ],
+    proposal: [
+      {name: "Harford Honda", amt: "Deck sent · $500", cls: "hot"}
+    ],
+    closed: [
+      {name: "Mountain Branch Golf", amt: "$750 · Program spread", cls: "closed"}
+    ]
+  },
+  8: {
+    prospects: [
+      {name: "Bel Air Orthodontics", amt: "Target · $500"},
+      {name: "Harford Coffee Co.", amt: "Target · $250"},
+      {name: "Boulevard Pharmacy", amt: "Target · $750"}
+    ],
+    contacted: [
+      {name: "Klein's ShopRite", amt: "Intro sent · $1,000", cls: "hot"},
+      {name: "Forest Hill Lumber", amt: "Meeting set · $650"}
+    ],
+    proposal: [
+      {name: "Edward Jones (B.A.)", amt: "Deck sent · $1,500", cls: "hot"},
+      {name: "Tower Realty", amt: "Deck sent · $1,000"}
+    ],
+    closed: [
+      {name: "Mountain Branch Golf", amt: "$1,000 · Program spread", cls: "closed"},
+      {name: "Vinny's Pizza", amt: "$750 · Quarter page", cls: "closed"},
+      {name: "Harford Honda", amt: "$500 · Listing", cls: "closed"}
+    ]
+  },
+  11: {
+    prospects: [
+      {name: "Bel Air Orthodontics", amt: "Target · $500"},
+      {name: "Harford Coffee Co.", amt: "Target · $250"},
+      {name: "Main Street Dental", amt: "Target · $500"}
+    ],
+    contacted: [
+      {name: "Boulevard Pharmacy", amt: "Intro sent · $750"},
+      {name: "Klein's ShopRite", amt: "Follow-up due · $1,000", cls: "hot"},
+      {name: "Forest Hill Lumber", amt: "Meeting set · $650"}
+    ],
+    proposal: [
+      {name: "Harford Bank", amt: "Deck sent · $750", cls: "hot"},
+      {name: "Reliable Auto", amt: "Awaiting reply · $500"}
+    ],
+    closed: [
+      {name: "Edward Jones (B.A.)", amt: "$1,500 · Playbill full", cls: "closed"},
+      {name: "Tower Realty", amt: "$1,000 · Half page", cls: "closed"},
+      {name: "Vinny's Pizza", amt: "$750 · Quarter page", cls: "closed"},
+      {name: "Mountain Branch Golf", amt: "$1,000 · Program spread", cls: "closed"},
+      {name: "Harford Honda", amt: "$500 · Listing", cls: "closed"}
+    ]
+  },
+  15: {
+    prospects: [],
+    contacted: [
+      {name: "Main Street Dental", amt: "Declined politely"}
+    ],
+    proposal: [],
+    closed: [
+      {name: "Edward Jones (B.A.)", amt: "$1,500 · Playbill full", cls: "closed"},
+      {name: "Tower Realty", amt: "$1,000 · Half page", cls: "closed"},
+      {name: "Mountain Branch Golf", amt: "$1,000 · Program spread", cls: "closed"},
+      {name: "Harford Bank", amt: "$750 · Quarter page", cls: "closed"},
+      {name: "Vinny's Pizza", amt: "$750 · Quarter page", cls: "closed"},
+      {name: "Klein's ShopRite", amt: "$500 · Listing", cls: "closed"},
+      {name: "Harford Honda", amt: "$500 · Listing", cls: "closed"}
+    ]
+  },
+  16: {
+    prospects: [],
+    contacted: [],
+    proposal: [],
+    closed: [
+      {name: "Edward Jones (B.A.)", amt: "$1,500 · Playbill full", cls: "closed"},
+      {name: "Tower Realty", amt: "$1,000 · Half page", cls: "closed"},
+      {name: "Mountain Branch Golf", amt: "$1,000 · Program spread", cls: "closed"},
+      {name: "Harford Bank", amt: "$750 · Quarter page", cls: "closed"},
+      {name: "Vinny's Pizza", amt: "$750 · Quarter page", cls: "closed"},
+      {name: "Klein's ShopRite", amt: "$500 · Listing", cls: "closed"},
+      {name: "Harford Honda", amt: "$500 · Listing", cls: "closed"}
+    ]
+  }
+};
+
+// Action items by week
+const actionsByWeek = {
+  4: [
+    {task: "Complete team onboarding & role orientation", owner: "Producer", due: "ok", done: true, week: "W4"},
+    {task: "Build first draft of sponsorship prospect list (20+)", owner: "Sponsorship", due: "ok", done: true, week: "W4"},
+    {task: "Finalize production budget with director", owner: "Finance", due: "ok", done: true, week: "W4"},
+    {task: "Draft campaign strategy memo", owner: "Marketing", due: "due", done: false, week: "W4"},
+    {task: "Set up Instagram & TikTok accounts, unify branding", owner: "Social", due: "due", done: false, week: "W4"},
+    {task: "Research ticketing platform options", owner: "Box Office", due: "due", done: false, week: "W4"}
+  ],
+  8: [
+    {task: "Hit 50% of sponsorship target", owner: "Sponsorship", due: "ok", done: true, week: "W8"},
+    {task: "Launch ticketing platform and test purchase flow", owner: "Box Office", due: "ok", done: true, week: "W8"},
+    {task: "Deliver poster design v1 for director review", owner: "Design", due: "ok", done: true, week: "W8"},
+    {task: "Publish cast reveal content series on social", owner: "Social", due: "due", done: false, week: "W8"},
+    {task: "Early bird ticket sales go live", owner: "Box Office", due: "due", done: false, week: "W8"},
+    {task: "Send proposal decks to top 5 sponsors", owner: "Sponsorship", due: "due", done: false, week: "W8"},
+    {task: "First full budget reconciliation to producer", owner: "Finance", due: "due", done: false, week: "W8"}
+  ],
+  11: [
+    {task: "Publish rehearsal featurette on Instagram and TikTok", owner: "Social", due: "ok", done: true, week: "W11"},
+    {task: "Reconcile week 10 ticket sales and distribute daily report", owner: "Finance", due: "ok", done: true, week: "W11"},
+    {task: "Finalize usher schedule and front-of-house assignments", owner: "Guest Svcs", due: "ok", done: true, week: "W11"},
+    {task: "Follow up with Klein's ShopRite on $1,000 proposal", owner: "Sponsorship", due: "due", done: false, week: "W11"},
+    {task: "Confirm program ad artwork with all closed sponsors", owner: "Design", due: "due", done: false, week: "W11"},
+    {task: "Draft urgency-messaging campaign for push phase", owner: "Marketing", due: "due", done: false, week: "W11"},
+    {task: "Send press release to The Aegis and Harford Magazine", owner: "Marketing", due: "due", done: false, week: "W11"},
+    {task: "Test at-the-door ticketing flow with backup iPad", owner: "Box Office", due: "due", done: false, week: "W11"}
+  ],
+  15: [
+    {task: "Opening night front-of-house walkthrough", owner: "Guest Svcs", due: "ok", done: true, week: "W15"},
+    {task: "Confirm VIP seating assignments", owner: "Guest Svcs", due: "ok", done: true, week: "W15"},
+    {task: "Brief ushers at opening-night orientation", owner: "Guest Svcs", due: "ok", done: true, week: "W15"},
+    {task: "Nightly ticket reconciliation (Thu/Fri/Sat)", owner: "Box Office", due: "due", done: false, week: "W15"},
+    {task: "Capture opening-night social content", owner: "Social", due: "due", done: false, week: "W15"},
+    {task: "Greet sponsors at lobby VIP table", owner: "Producer", due: "due", done: false, week: "W15"}
+  ],
+  16: [
+    {task: "Final P&L reconciliation", owner: "Finance", due: "ok", done: true, week: "W16"},
+    {task: "Send thank-you packets to all sponsors", owner: "Sponsorship", due: "ok", done: true, week: "W16"},
+    {task: "Capture and post closing night highlights", owner: "Social", due: "ok", done: true, week: "W16"},
+    {task: "Write closing report", owner: "Producer", due: "due", done: false, week: "W16"},
+    {task: "Collect portfolio deliverables from each lead", owner: "Producer", due: "due", done: false, week: "W16"},
+    {task: "Hand off institutional knowledge to next year team", owner: "Producer", due: "due", done: false, week: "W16"},
+    {task: "Submit credential certification packets", owner: "Producer", due: "due", done: false, week: "W16"}
+  ]
+};
+
+// Helper: find nearest key in an object
+function nearestKey(obj, w) {
+  const keys = Object.keys(obj).map(Number).sort((a,b) => a-b);
+  let chosen = keys[0];
+  for (const k of keys) {
+    if (k <= w) chosen = k;
+  }
+  return chosen;
+}
+
+const fmtMoney = (n) => "$" + n.toLocaleString();
+const fmtComma = (n) => n.toLocaleString();
+
+// ============ RENDER FUNCTIONS ============
+function renderDashboard(w) {
+  const d = weekData[w - 1];
+  const phase = phaseLabels[d.phase];
+  const daysToOpen = d.daysToOpen;
+
+  // Header
+  document.getElementById("weekDisplay").innerHTML = `Week ${w} of 16 <em>· ${phase}</em>`;
+  document.getElementById("dashSubtitle").textContent = `Week ${w} of 16 · ${phase}`;
+
+  // Countdown
+  const cdNum = document.getElementById("countdownNum");
+  const cdLabel = document.getElementById("countdownLabel");
+  if (daysToOpen > 0) {
+    cdNum.textContent = daysToOpen;
+    cdNum.classList.remove("post");
+    cdLabel.textContent = "Days to Opening";
+  } else if (daysToOpen === 0 || w === 15) {
+    cdNum.textContent = Math.max(0, daysToOpen);
+    cdNum.classList.remove("post");
+    cdLabel.textContent = "Opening Week";
+  } else {
+    cdNum.textContent = Math.abs(daysToOpen);
+    cdNum.classList.add("post");
+    cdLabel.textContent = "Days Since Close";
+  }
+  // Also update mirrored countdowns on department pages
+  ["financeCountdown","boxCountdown","sponsorCountdown","mktCountdown","gsCountdown","actionCountdown"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) {
+      if (daysToOpen > 0) { el.textContent = daysToOpen; el.classList.remove("post"); }
+      else { el.textContent = Math.abs(daysToOpen); el.classList.add("post"); }
+    }
+  });
+
+  // KPIs
+  document.getElementById("kpiTickets").textContent = fmtComma(d.tickets);
+  document.getElementById("kpiRevenue").textContent = fmtMoney(d.ticketRev + d.sponsorClosed);
+  document.getElementById("kpiSponsor").textContent = fmtMoney(d.sponsorClosed);
+  document.getElementById("kpiHours").textContent = d.hoursRecovered;
+
+  const ticketDeltaPct = w < 7 ? 0 : Math.round(((d.tickets - (d.tickets * 0.6)) / Math.max(d.tickets * 0.6, 1)) * 100);
+  document.getElementById("kpiTicketsDelta").textContent = d.tickets === 0 ? "— not yet on sale" : `↑ ${Math.min(95, 45 + Math.floor((w-6) * 4))}%`;
+  document.getElementById("kpiSponsorCtx").textContent = `${Math.round((d.sponsorClosed / 6000) * 100)}% of $6,000 target`;
+  document.getElementById("kpiHoursCtx").textContent = `Weeks 1 through ${w}`;
+
+  // Gantt today line
+  const ganttToday = document.getElementById("ganttToday");
+  ganttToday.style.left = `calc(100% * ${w - 0.5} / 16)`;
+  ganttToday.setAttribute("data-week", w);
+  document.getElementById("ganttSub").textContent = `16-week cycle · Week ${w} of 16`;
+
+  // Sales chart
+  renderSalesChart(w);
+
+  // Social
+  document.getElementById("igFollowers").textContent = fmtComma(d.ig);
+  document.getElementById("ttFollowers").textContent = fmtComma(d.tt);
+  document.getElementById("fbFollowers").textContent = fmtComma(d.fb);
+  const prevW = Math.max(0, w - 2);
+  const prev = weekData[prevW];
+  document.getElementById("igGrowth").textContent = `+${d.ig - prev.ig} this week`;
+  document.getElementById("ttGrowth").textContent = `+${d.tt - prev.tt} this week`;
+  document.getElementById("fbGrowth").textContent = `+${d.fb - prev.fb} this week`;
+  document.getElementById("reachVal").textContent = fmtComma(d.reach);
+  document.getElementById("engVal").textContent = d.eng + "%";
+  document.getElementById("clicksVal").textContent = fmtComma(d.clicks);
+
+  renderSparklines(w);
+
+  // Kanban
+  const kWeek = nearestKey(kanbanByWeek, w);
+  renderKanban("kanbanBoard", kanbanByWeek[kWeek]);
+  document.getElementById("sponsorSub").textContent = `${fmtMoney(d.sponsorClosed)} closed · ${fmtMoney(d.sponsorProposal)} in proposal · ${fmtMoney(d.sponsorOutreach)} in outreach`;
+
+  // Actions
+  const aWeek = nearestKey(actionsByWeek, w);
+  const actions = actionsByWeek[aWeek];
+  const done = actions.filter(a => a.done).length;
+  const open = actions.length - done;
+  document.getElementById("actionsTitle").textContent = `Week ${w} Action Items`;
+  document.getElementById("actionsSub").textContent = `Week ${w} · ${open} open · ${done} complete`;
+  renderActions("actionList", actions.slice(0, 6));
+
+  // ============ FINANCE PAGE ============
+  const rev = d.ticketRev + d.sponsorClosed;
+  document.getElementById("finRevenue").textContent = fmtMoney(rev);
+  const expense = Math.round(rev * 0.45 + 1500);
+  document.getElementById("finExpense").textContent = fmtMoney(expense);
+  document.getElementById("finNet").textContent = fmtMoney(rev - expense);
+  const projection = 13510 * Math.min(1, w / 16) + 2000;
+  document.getElementById("finProj").textContent = fmtMoney(Math.round(projection / 100) * 100);
+  document.getElementById("finVariance").textContent = `+${fmtMoney(Math.round((rev - expense) * 0.3))}`;
+
+  renderBudgetTable(w);
+
+  // ============ BOX OFFICE PAGE ============
+  document.getElementById("boxSold").textContent = fmtComma(d.tickets);
+  document.getElementById("boxRev").textContent = fmtMoney(d.ticketRev);
+  const pacePct = d.tickets === 0 ? 0 : Math.round(((d.tickets / ((w / 16) * 800)) - 1) * 100);
+  document.getElementById("boxPace").textContent = (pacePct >= 0 ? "+" : "") + pacePct + "%";
+  document.getElementById("boxInventory").textContent = fmtComma(Math.max(0, 800 - d.tickets));
+  renderDailySales(w);
+
+  // ============ SPONSORSHIP PAGE ============
+  document.getElementById("spClosedVal").textContent = fmtMoney(d.sponsorClosed);
+  document.getElementById("spProposalVal").textContent = fmtMoney(d.sponsorProposal);
+  document.getElementById("spOutreachVal").textContent = fmtMoney(d.sponsorOutreach);
+  renderKanban("fullKanban", kanbanByWeek[kWeek]);
+
+  // ============ MARKETING PAGE ============
+  document.getElementById("mkTotalFollowers").textContent = fmtComma(d.ig + d.tt + d.fb);
+  const prevTotal = prev.ig + prev.tt + prev.fb;
+  document.getElementById("mkTotalDelta").innerHTML = `<span class="kpi-delta">+${d.ig + d.tt + d.fb - prevTotal}</span> in last 7 days`;
+  document.getElementById("mkReach").textContent = fmtComma(d.reach);
+  document.getElementById("mkEng").textContent = d.eng + "%";
+  document.getElementById("mkClicks").textContent = fmtComma(d.clicks);
+
+  // ============ ACTIONS PAGE ============
+  document.getElementById("actionsDone").textContent = done;
+  document.getElementById("actionsOpen").textContent = open;
+  document.getElementById("actionsLate").textContent = w > 12 ? 1 : 0;
+  document.getElementById("fullActionsTitle").textContent = `Full Action Log · Week ${w}`;
+  renderActions("fullActionList", actions);
+
+  // Scrubber visuals
+  document.getElementById("scrubberFill").style.width = ((w - 1) / 15 * 100) + "%";
+  document.querySelectorAll(".scrub-btn").forEach(btn => {
+    btn.classList.toggle("active", parseInt(btn.dataset.week) === w);
+  });
+}
+
+function renderSalesChart(currentWeek) {
+  const svg = document.getElementById("salesChart");
+  const W = 600, H = 200, padL = 40, padR = 20, padT = 15, padB = 25;
+  const plotW = W - padL - padR;
+  const plotH = H - padT - padB;
+  const maxY = 900;
+  const maxWeek = 16;
+
+  // Build actual path (weeks 1 to currentWeek)
+  let actualPath = "";
+  for (let i = 0; i < currentWeek; i++) {
+    const x = padL + (i / (maxWeek - 1)) * plotW;
+    const y = padT + plotH - (weekData[i].tickets / maxY) * plotH;
+    actualPath += (i === 0 ? "M" : "L") + x + " " + y + " ";
+  }
+  // Area fill
+  let areaPath = actualPath;
+  if (currentWeek >= 1) {
+    const lastX = padL + ((currentWeek - 1) / (maxWeek - 1)) * plotW;
+    areaPath += `L ${lastX} ${padT + plotH} L ${padL} ${padT + plotH} Z`;
+  }
+
+  // Target path (linear from 0 at W7 to 800 at W16 — linear by week)
+  const targetPoints = [];
+  for (let i = 0; i < maxWeek; i++) {
+    const x = padL + (i / (maxWeek - 1)) * plotW;
+    // target curve: start at 0 W1, 800 by W16 (linear)
+    const t = (i / (maxWeek - 1)) * 800;
+    const y = padT + plotH - (t / maxY) * plotH;
+    targetPoints.push([x, y]);
+  }
+  const targetPath = targetPoints.map((p, i) => (i === 0 ? "M" : "L") + p[0] + " " + p[1]).join(" ");
+
+  const lastPt = currentWeek >= 1
+    ? { x: padL + ((currentWeek - 1) / (maxWeek - 1)) * plotW,
+        y: padT + plotH - (weekData[currentWeek - 1].tickets / maxY) * plotH }
+    : null;
+
+  svg.innerHTML = `
+    <line x1="${padL}" y1="${padT}" x2="${padL + plotW}" y2="${padT}" stroke="#d4c9b2" stroke-width="1" stroke-dasharray="2,3" />
+    <line x1="${padL}" y1="${padT + plotH * 0.25}" x2="${padL + plotW}" y2="${padT + plotH * 0.25}" stroke="#d4c9b2" stroke-width="1" stroke-dasharray="2,3" />
+    <line x1="${padL}" y1="${padT + plotH * 0.5}" x2="${padL + plotW}" y2="${padT + plotH * 0.5}" stroke="#d4c9b2" stroke-width="1" stroke-dasharray="2,3" />
+    <line x1="${padL}" y1="${padT + plotH * 0.75}" x2="${padL + plotW}" y2="${padT + plotH * 0.75}" stroke="#d4c9b2" stroke-width="1" stroke-dasharray="2,3" />
+    <text x="${padL - 8}" y="${padT + 4}" text-anchor="end" font-family="Inter" font-size="9" fill="#6b5d4f">900</text>
+    <text x="${padL - 8}" y="${padT + plotH * 0.25 + 4}" text-anchor="end" font-family="Inter" font-size="9" fill="#6b5d4f">675</text>
+    <text x="${padL - 8}" y="${padT + plotH * 0.5 + 4}" text-anchor="end" font-family="Inter" font-size="9" fill="#6b5d4f">450</text>
+    <text x="${padL - 8}" y="${padT + plotH * 0.75 + 4}" text-anchor="end" font-family="Inter" font-size="9" fill="#6b5d4f">225</text>
+    <path d="${targetPath}" stroke="#a8874a" stroke-width="1.5" stroke-dasharray="4,4" fill="none" opacity="0.6"/>
+    ${actualPath ? `<path d="${areaPath}" fill="#8b1a1a" fill-opacity="0.1"/>` : ''}
+    ${actualPath ? `<path d="${actualPath}" stroke="#8b1a1a" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>` : ''}
+    ${lastPt ? `<circle cx="${lastPt.x}" cy="${lastPt.y}" r="4.5" fill="#8b1a1a"/><circle cx="${lastPt.x}" cy="${lastPt.y}" r="9" fill="#8b1a1a" opacity="0.18"/>` : ''}
+    <text x="${padL}" y="${H - 7}" font-family="Inter" font-size="9" fill="#6b5d4f">W1</text>
+    <text x="${padL + plotW * 0.25}" y="${H - 7}" font-family="Inter" font-size="9" fill="#6b5d4f">W4</text>
+    <text x="${padL + plotW * 0.5}" y="${H - 7}" font-family="Inter" font-size="9" fill="#6b5d4f">W8</text>
+    <text x="${padL + plotW * 0.75}" y="${H - 7}" font-family="Inter" font-size="9" fill="#6b5d4f">W12</text>
+    <text x="${padL + plotW}" y="${H - 7}" text-anchor="end" font-family="Inter" font-size="9" fill="#6b5d4f">W16</text>
+  `;
+
+  // Update subtitle
+  const d = weekData[currentWeek - 1];
+  const pace = d.tickets === 0 ? "Sales not yet open" : "On pace";
+  document.getElementById("ticketSub").textContent = `Cumulative · ${pace}`;
+}
+
+function renderDailySales(currentWeek) {
+  const svg = document.getElementById("dailySalesChart");
+  if (!svg) return;
+  const W = 600, H = 200, padL = 40, padR = 20, padT = 15, padB = 25;
+  const plotW = W - padL - padR;
+  const plotH = H - padT - padB;
+  // Simulate last 14 days of daily sales
+  const d = weekData[currentWeek - 1];
+  const prevD = currentWeek > 1 ? weekData[currentWeek - 2] : {tickets: 0};
+  const weeklyNew = d.tickets - prevD.tickets;
+  const dailyAvg = Math.max(1, Math.round(weeklyNew / 7));
+  const bars = [];
+  for (let i = 0; i < 14; i++) {
+    const variance = Math.sin(i * 0.8) * 0.4 + 0.85;
+    const growth = 1 + (i / 14) * 1.4;
+    bars.push(Math.max(0, Math.round(dailyAvg * variance * growth)));
+  }
+  const maxBar = Math.max(...bars, 1);
+  const barW = plotW / 14 * 0.7;
+  const gap = plotW / 14 * 0.3;
+  let html = `
+    <line x1="${padL}" y1="${padT}" x2="${padL + plotW}" y2="${padT}" stroke="#d4c9b2" stroke-width="1" stroke-dasharray="2,3"/>
+    <line x1="${padL}" y1="${padT + plotH * 0.5}" x2="${padL + plotW}" y2="${padT + plotH * 0.5}" stroke="#d4c9b2" stroke-width="1" stroke-dasharray="2,3"/>
+    <text x="${padL - 8}" y="${padT + 4}" text-anchor="end" font-family="Inter" font-size="9" fill="#6b5d4f">${maxBar}</text>
+    <text x="${padL - 8}" y="${padT + plotH * 0.5 + 4}" text-anchor="end" font-family="Inter" font-size="9" fill="#6b5d4f">${Math.round(maxBar/2)}</text>
+    <text x="${padL - 8}" y="${padT + plotH + 4}" text-anchor="end" font-family="Inter" font-size="9" fill="#6b5d4f">0</text>
+  `;
+  bars.forEach((v, i) => {
+    const x = padL + (plotW / 14) * i + gap / 2;
+    const barH = (v / maxBar) * plotH;
+    const y = padT + plotH - barH;
+    html += `<rect x="${x}" y="${y}" width="${barW}" height="${barH}" fill="#8b1a1a" opacity="${0.5 + i / 28}" rx="1"/>`;
+  });
+  html += `
+    <text x="${padL + (plotW / 14) * 0 + gap}" y="${H - 7}" font-family="Inter" font-size="9" fill="#6b5d4f">14d ago</text>
+    <text x="${padL + plotW - 35}" y="${H - 7}" font-family="Inter" font-size="9" fill="#6b5d4f">Today</text>
+  `;
+  svg.innerHTML = html;
+}
+
+function renderSparklines(currentWeek) {
+  const sparks = [
+    { id: "igSpark", key: "ig" },
+    { id: "ttSpark", key: "tt" },
+    { id: "fbSpark", key: "fb" }
+  ];
+  const startW = Math.max(0, currentWeek - 8);
+  sparks.forEach(s => {
+    const values = [];
+    for (let i = startW; i < currentWeek; i++) values.push(weekData[i][s.key]);
+    if (values.length < 2) values.unshift(values[0] || 0);
+    const min = Math.min(...values);
+    const max = Math.max(...values);
+    const range = Math.max(max - min, 1);
+    const pts = values.map((v, i) => {
+      const x = (i / (values.length - 1)) * 100;
+      const y = 30 - ((v - min) / range) * 26 - 2;
+      return `${x.toFixed(1)} ${y.toFixed(1)}`;
+    });
+    const path = document.getElementById(s.id);
+    if (path) path.setAttribute("d", "M " + pts.join(" L "));
+  });
+}
+
+function renderKanban(containerId, data) {
+  const el = document.getElementById(containerId);
+  if (!el || !data) return;
+  const makeCol = (label, items) => `
+    <div class="kanban-col">
+      <div class="kanban-header"><span>${label}</span><span class="kanban-count">${items.length}</span></div>
+      ${items.map(it => `
+        <div class="kanban-card${it.cls ? ' ' + it.cls : ''}">
+          <div class="kanban-name">${it.name}</div>
+          <div class="kanban-amt">${it.amt}</div>
+        </div>
+      `).join("")}
+    </div>
+  `;
+  el.innerHTML =
+    makeCol("Prospects", data.prospects) +
+    makeCol("Contacted", data.contacted) +
+    makeCol("Proposal", data.proposal) +
+    makeCol("Closed", data.closed);
+}
+
+function renderActions(containerId, actions) {
+  const el = document.getElementById(containerId);
+  if (!el) return;
+  el.innerHTML = actions.map(a => `
+    <li class="action-item${a.done ? ' done' : ''}">
+      <div class="action-check${a.done ? ' done' : ''}"></div>
+      <div class="action-task">${a.task}</div>
+      <div class="action-owner">${a.owner}</div>
+      <div class="action-due${a.due === 'ok' ? ' ok' : ''}">${a.due === 'ok' ? (a.done ? 'Done' : a.week) : a.week}</div>
+    </li>
+  `).join("");
+}
+
+function renderBudgetTable(w) {
+  const d = weekData[w - 1];
+  const rev = d.ticketRev + d.sponsorClosed;
+  const prog = Math.min(1, w / 14);
+  const rows = [
+    { cat: "Ticket Revenue (income)", budget: 16000, actual: d.ticketRev, income: true },
+    { cat: "Sponsorship (income)", budget: 6000, actual: d.sponsorClosed, income: true },
+    { cat: "Rights &amp; Royalties", budget: 2400, actual: 2400, income: false },
+    { cat: "Set &amp; Costumes", budget: 3200, actual: Math.round(3200 * prog * 1.02), income: false },
+    { cat: "Marketing &amp; Design", budget: 1850, actual: Math.round(1850 * prog * 0.95), income: false },
+    { cat: "Ticketing Platform Fees", budget: 640, actual: Math.round(d.ticketRev * 0.039), income: false },
+    { cat: "Printing (Programs, Posters)", budget: 1100, actual: Math.round(1100 * Math.min(1, prog * 1.3)), income: false },
+    { cat: "Miscellaneous / Contingency", budget: 500, actual: Math.round(500 * prog * 0.6), income: false }
+  ];
+  const tbody = document.getElementById("budgetBody");
+  if (!tbody) return;
+  tbody.innerHTML = rows.map(r => {
+    const variance = r.income ? (r.actual - r.budget * prog) : (r.budget * prog - r.actual);
+    const pct = Math.min(100, Math.round((r.actual / r.budget) * 100));
+    const fillClass = r.income ? "green" : (pct > 90 ? "" : "gold");
+    return `<tr>
+      <td>${r.cat}</td>
+      <td class="num">${fmtMoney(r.budget)}</td>
+      <td class="num">${fmtMoney(r.actual)}</td>
+      <td class="num ${variance >= 0 ? 'variance-pos' : 'variance-neg'}">${variance >= 0 ? '+' : '−'}${fmtMoney(Math.abs(Math.round(variance)))}</td>
+      <td><span class="mini-bar"><span class="mini-bar-fill ${fillClass}" style="width: ${pct}%"></span></span>${pct}%</td>
+    </tr>`;
+  }).join("");
+}
+
+// ============ NAVIGATION ============
+function switchView(view) {
+  document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+  const target = document.getElementById("view-" + view);
+  if (target) target.classList.add("active");
+  document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+  const navItem = document.querySelector(`.nav-item[data-view="${view}"]`);
+  if (navItem) navItem.classList.add("active");
+  // Scroll to top on both desktop (inner content) and mobile (whole page)
+  const content = document.getElementById("content");
+  if (content) content.scrollTop = 0;
+  if (window.innerWidth <= 800) {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    // Also bring the active nav item into view in the horizontal strip
+    if (navItem && navItem.scrollIntoView) {
+      setTimeout(() => navItem.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" }), 100);
+    }
+  }
+}
+
+// ============ INIT ============
+const scrubber = document.getElementById("weekScrubber");
+scrubber.addEventListener("input", (e) => {
+  renderDashboard(parseInt(e.target.value));
+});
+
+document.querySelectorAll(".scrub-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const week = parseInt(btn.dataset.week);
+    scrubber.value = week;
+    renderDashboard(week);
+  });
+});
+
+document.querySelectorAll(".nav-item").forEach(item => {
+  item.addEventListener("click", () => {
+    const view = item.dataset.view;
+    if (view) switchView(view);
+  });
+});
+
+document.querySelectorAll("[data-goto]").forEach(el => {
+  el.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const view = el.dataset.goto;
+    if (view) switchView(view);
+  });
+});
+
+// Action check toggle
+document.addEventListener("click", (e) => {
+  if (e.target.classList.contains("action-check")) {
+    e.target.classList.toggle("done");
+    e.target.closest(".action-item")?.classList.toggle("done");
+  }
+});
+
+// Resources internal tab switching
+document.querySelectorAll(".res-tab").forEach(tab => {
+  tab.addEventListener("click", () => {
+    const target = tab.dataset.tab;
+    document.querySelectorAll(".res-tab").forEach(t => t.classList.remove("active"));
+    document.querySelectorAll(".res-panel").forEach(p => p.classList.remove("active"));
+    tab.classList.add("active");
+    const panel = document.getElementById("res-" + target);
+    if (panel) panel.classList.add("active");
+  });
+});
+
+// Training filter buttons (visual-only in demo)
+document.querySelectorAll(".training-filter-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".training-filter-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+  });
+});
+
+// Initial render
+renderDashboard(11);
+</script>
+
+</body>
+</html>
